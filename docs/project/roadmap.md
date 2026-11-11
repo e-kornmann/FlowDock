@@ -2,7 +2,7 @@
 
 Each phase introduces new technology only when FlowDock needs it. Why the project exists and what I want to learn: [flowdock.md](../about/flowdock.md).
 
-**Current phase:** 0, Discovery & Design (wrapping up)
+**Current phase:** 1, Foundation
 
 ---
 
@@ -10,9 +10,9 @@ Each phase introduces new technology only when FlowDock needs it. Why the projec
 
 | Phase | Focus | Status |
 | --- | --- | --- |
-| 0. Discovery & Design | Vision, domain language, business rules, domain model, ADRs, diagrams. No code. | Wrapping up |
-| 1. Foundation | Repository structure, TypeScript setup, PostgreSQL in Docker for local development, empty frontend and backend apps. No features. | Next |
-| 2. Core domain | Customers, Reservations, Reservation Lines, Products, Participants. No login, no payments, no AI. | Planned |
+| 0. Discovery & Design | Vision, domain language, business rules, domain model, ADRs, diagrams. No code. | Done |
+| 1. Foundation | Repository structure, TypeScript setup, PostgreSQL in Docker for local development, empty frontend and backend apps. No features. | Current |
+| 2. Core domain | Customers, Reservations, Reservation Lines, Products, Participants. No login, no payments, no AI. | Next |
 | 3. Operations | Hubs, Rental Locations, Assets and Allocation, Drivers, Incidents, Transactions. | Planned |
 | 4. Platform | Every service in Docker Compose, reverse proxy, health checks, logging, CI/CD with GitHub Actions, deployments. | Planned |
 | 5. Customer app | The public reservation app ([ADR-004](../architecture/architecture-decisions/ADR-004-react-over-nextjs.md)): find a rental location, check availability, book and pay. Payments come in here. Design quality is the bar, see the design track. | Planned |
@@ -81,9 +81,90 @@ Pace assumption: a few sessions per week alongside a full-time job. Adjust the d
 - [x] Restructure committed
 - [x] `/update-docs` reports no duplicates or broken links
 - [x] Domain questions decided or deferred in the docs
-- [ ] Learning journal up to date
-- [ ] `/architecture-review` has no blocking findings
-- [ ] Week 2 decision list written
+- [x] Learning journal up to date
+- [x] `/architecture-review` has no blocking findings
+- [x] Week 2 decision list written
+
+---
+
+## Next week: 16–22 November
+
+**Goal:** the Foundation decisions are recorded as ADRs, so week 3 and 4 can build without stopping to choose.
+
+These are the decisions to make, with the alternatives and their costs. Nothing is decided yet. Each one becomes an ADR through `/new-adr`.
+
+### 1. Repository structure
+
+**Why:** Phase 1 creates a backend and an operations app, and Phase 5 adds the customer app. They share types and tooling. Where the code lives decides how they share it.
+
+| Option | Good | Costs |
+| --- | --- | --- |
+| Monorepo: one repository with apps and shared packages | One clone, one change across frontend and backend, sharing types is easy | Workspace tooling to learn. Later, CI should only build what changed |
+| Monorepo with a build tool (Turborepo, Nx) | Caching and task orchestration | Another tool, more than three apps need |
+| Separate repositories | Hard boundaries, independent releases | Shared types need a published package. Docs and Claude setup get split or copied, which conflicts with one home for every fact |
+
+### 2. Package manager
+
+**Why:** it installs dependencies and runs the workspaces. Dockerfiles and CI will use it too.
+
+| Option | Good | Costs |
+| --- | --- | --- |
+| npm | Ships with Node, nothing extra | Basic workspaces, slower installs |
+| pnpm | Fast, good workspaces, strict about undeclared dependencies | One extra install. The strictness shows errors earlier, which is also a benefit |
+| Yarn | Mature workspaces | Two very different versions (classic and Berry) cause confusion |
+| Bun | Very fast, also a runtime | Younger. Bun for installing and Node for running adds a variable |
+
+### 3. Backend framework
+
+**Why:** the backend needs HTTP handling, routing and validation. The [principle](../architecture/principles.md#keep-business-logic-independent-from-frameworks) is that business logic stays independent from the framework, so the framework lives at the edge.
+
+| Option | Good | Costs |
+| --- | --- | --- |
+| Express | Best known, huge ecosystem, minimal | Old design. No built-in types or validation |
+| Fastify | Fast, schema validation and TypeScript support built in | A plugin system to learn |
+| Hono | Small and modern, uses web standard requests and responses | Smaller ecosystem |
+| NestJS | Structure out of the box: modules, dependency injection | Heavy abstractions and decorators that hide what happens. That conflicts with "do not hide complexity" |
+
+### 4. API style
+
+**Why:** [ADR-005](../architecture/architecture-decisions/ADR-005-separate-frontend-and-backend-services.md) says the apps talk to the backend over HTTP, but not in which style.
+
+| Option | Good | Costs |
+| --- | --- | --- |
+| REST with JSON | Universal and on every job. Fits the learning goal "what happens after `fetch`" | Request and response types must be kept in sync by hand, or generated (OpenAPI) |
+| tRPC | Types shared end to end without code generation | Ties every client to TypeScript and the backend code. Hides HTTP, which is something to learn |
+| GraphQL | Clients ask for exactly the data they need | Much extra complexity for two clients |
+
+### 5. Data access and migrations
+
+**Why:** week 3 adds PostgreSQL, week 5 needs a schema, a migration and a query. This choice decides how close you stay to SQL.
+
+| Option | Good | Costs |
+| --- | --- | --- |
+| Plain SQL (`pg` or `postgres.js`) plus a migration tool | Learn SQL properly, no magic | Result types written by hand, more boilerplate |
+| Query builder (Kysely) | Type-safe, and it still reads like SQL | Database types must be kept in sync or generated |
+| ORM: Prisma | Schema file, generated client and migrations in one, very popular | Its own schema language. Hides the SQL |
+| ORM: Drizzle | Schema in TypeScript, close to SQL, light | Younger, the API still changes |
+
+### 6. How times are stored
+
+**Why:** all times are [local time at the hub](../domain/business-rules.md#booking-and-allocation-deadlines). Rental periods and deadlines must stay correct, also when summer time starts or ends.
+
+| Option | Good | Costs |
+| --- | --- | --- |
+| `timestamptz` (a moment in UTC), plus the hub's time zone on the hub, for example `Europe/Amsterdam` | Every moment is unambiguous. Summer time is handled | Converting to hub time for display and for rules such as "12:00, two days before" |
+| `timestamp` without time zone, in hub time | Simple: what you see is what is stored | Ambiguous in the hour when the clocks change |
+| Date and time as separate columns | Matches how people think: "Saturday, 14:00" | Overlaps and durations become harder to calculate |
+
+### Can wait until week 4
+
+These matter once code is scaffolded. List them now, decide them in week 4.
+
+| Decision | Why | Options |
+| --- | --- | --- |
+| Test framework | Week 5 and 6 need tests | Vitest, Jest, `node:test` |
+| Lint and format | Consistent code from the first file | ESLint with Prettier, Biome |
+| Where shared types live | Depends on decisions 1 and 4 | A shared package in the monorepo, or types generated from an API schema |
 
 ---
 
