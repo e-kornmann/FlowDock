@@ -27,6 +27,12 @@ See [High Level Architecture](diagrams/01_high-level-architecture.md).
 
 ---
 
+## Repository
+
+All applications, shared packages, the documentation and the Claude setup live in one repository, managed with pnpm workspaces and Turborepo. Domain logic lives in the backend. Layout and reasoning: [ADR-010](architecture-decisions/ADR-010-monorepo-with-pnpm-and-turborepo.md).
+
+---
+
 ## Customer application (future)
 
 A public reservation platform where customers can:
@@ -76,6 +82,8 @@ Responsibilities:
 - Data access
 
 Multiple applications can communicate with the same backend through HTTP APIs.
+
+Domain code is written as types and functions, without classes: [ADR-011](architecture-decisions/ADR-011-model-the-domain-with-types-and-functions.md).
 
 ---
 

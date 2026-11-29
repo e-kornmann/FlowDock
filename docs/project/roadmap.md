@@ -52,67 +52,23 @@ Pace assumption: a few sessions per week alongside a full-time job. Adjust the d
 | Week | Dates | Goal |
 | --- | --- | --- |
 | 1 | 9–15 Nov | **Close Phase 0.** The docs are restructured and consistent, open domain questions are decided or explicitly deferred, and an implementation-readiness review has passed. |
-| 2 | 16–22 Nov | **Foundation decisions.** ADRs for repository structure (monorepo or not, package manager), backend framework and data access, including how times are stored. |
-| 3 | 23–29 Nov | **Docker basics through FlowDock.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. |
-| 4 | 30 Nov–6 Dec | **Scaffold.** Backend API with a health endpoint, Vite operations app, shared TypeScript and lint setup. First path-scoped Claude rules. |
-| 5 | 7–13 Dec | **First Phase 2 slice.** Products, plus Rental Locations as reference data: schema, migration, read endpoint, tests. |
-| 6 | 14–20 Dec | **First business rule in code.** Create a reservation with reservation lines and enforce the rental duration rule in framework-independent domain logic with unit tests. Retrospective, then update this roadmap. |
+| 2 | 30 Nov–6 Dec | **Foundation decisions.** ADRs for repository structure (monorepo or not, package manager), backend framework and data access, including how times are stored. |
+| 3 | 7–13 Dec | **Docker basics through FlowDock.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. |
+| 4 | 14–20 Dec | **Scaffold.** Backend API with a health endpoint, Vite operations app, shared TypeScript and lint setup. First path-scoped Claude rules. |
+| 5 | 21–27 Dec | **First Phase 2 slice.** Products, plus Rental Locations as reference data: schema, migration, read endpoint, tests. |
+| 6 | 28 Dec–3 Jan | **First business rule in code.** Create a reservation with reservation lines and enforce the rental duration rule in framework-independent domain logic with unit tests. Retrospective, then update this roadmap. |
 
 ---
 
-## This week: 9–15 November
-
-**Goal:** Phase 0 is closed. The repository is ready for Foundation work.
-
-**Learning focus:** context engineering. Understand when information belongs in `CLAUDE.md`, a rule, a skill or `settings.json`, using this week's setup as the example.
-
-1. **Re-entry.** The last commit was on 2 August. Re-read [domain-model.md](../domain/domain-model.md) and ADR-006, ADR-007 and ADR-008 before changing anything.
-2. **Review and commit the restructure.** That covers `docs/about/`, this roadmap, `README.md`, `CLAUDE.md` and `.claude/` (rules, skills, settings). Suggested as two commits: `docs: restructure documentation ownership and add roadmap` and `chore(claude): add rules, skills and settings`.
-3. **Run `/update-docs`.** Fix anything still stated in two places, broken links and stale references. Known item: "Drivers cannot modify reservation data." appears twice in [business-rules.md](../domain/business-rules.md).
-4. **Decide the remaining domain questions**, or record them as deliberately deferred:
-   - Does a Driver have a home Hub? Decided: yes, see [domain-model.md](../domain/domain-model.md#driver).
-   - Do Allocations need their own properties yet? Deferred, see [Parked](#parked).
-5. **Catch up the [learning journal](learning-journal.md).** Add an entry for the 29 July to 2 August work (Reservation Line, Allocation, Participant Assignment, the review workflow) and one for this week.
-6. **Run `/architecture-review`** as the implementation-readiness check. Decide every question it raises. Phase 0 is closed when nothing blocking is left.
-7. **Prepare week 2.** List the Foundation decisions, and for each one answer: why do we need it, what are the alternatives, and what do they cost? Don't decide yet.
-
-**Done when:**
-
-- [x] Restructure committed
-- [x] `/update-docs` reports no duplicates or broken links
-- [x] Domain questions decided or deferred in the docs
-- [x] Learning journal up to date
-- [x] `/architecture-review` has no blocking findings
-- [x] Week 2 decision list written
-
----
-
-## Next week: 16–22 November
+## This week: 30 November–6 December
 
 **Goal:** the Foundation decisions are recorded as ADRs, so week 3 and 4 can build without stopping to choose.
 
-These are the decisions to make, with the alternatives and their costs. Nothing is decided yet. Each one becomes an ADR through `/new-adr`.
+These are the decisions to make, with the alternatives and their costs. Each one becomes an ADR through `/new-adr`. Once a decision is made, its options move into the ADR and only a link stays here.
 
-### 1. Repository structure
+### 1 and 2. Repository structure and package manager
 
-**Why:** Phase 1 creates a backend and an operations app, and Phase 5 adds the customer app. They share types and tooling. Where the code lives decides how they share it.
-
-| Option | Good | Costs |
-| --- | --- | --- |
-| Monorepo: one repository with apps and shared packages | One clone, one change across frontend and backend, sharing types is easy | Workspace tooling to learn. Later, CI should only build what changed |
-| Monorepo with a build tool (Turborepo, Nx) | Caching and task orchestration | Another tool, more than three apps need |
-| Separate repositories | Hard boundaries, independent releases | Shared types need a published package. Docs and Claude setup get split or copied, which conflicts with one home for every fact |
-
-### 2. Package manager
-
-**Why:** it installs dependencies and runs the workspaces. Dockerfiles and CI will use it too.
-
-| Option | Good | Costs |
-| --- | --- | --- |
-| npm | Ships with Node, nothing extra | Basic workspaces, slower installs |
-| pnpm | Fast, good workspaces, strict about undeclared dependencies | One extra install. The strictness shows errors earlier, which is also a benefit |
-| Yarn | Mature workspaces | Two very different versions (classic and Berry) cause confusion |
-| Bun | Very fast, also a runtime | Younger. Bun for installing and Node for running adds a variable |
+**Decided:** a monorepo with pnpm workspaces and Turborepo, see [ADR-010](../architecture/architecture-decisions/ADR-010-monorepo-with-pnpm-and-turborepo.md).
 
 ### 3. Backend framework
 
@@ -156,6 +112,16 @@ These are the decisions to make, with the alternatives and their costs. Nothing 
 | `timestamp` without time zone, in hub time | Simple: what you see is what is stored | Ambiguous in the hour when the clocks change |
 | Date and time as separate columns | Matches how people think: "Saturday, 14:00" | Overlaps and durations become harder to calculate |
 
+### 7. How the backend runs TypeScript
+
+**Why:** Node only ran JavaScript until recently. Since v24.12 it can strip types and run a `.ts` file directly. That decides whether the backend needs a build step, in development and in its Docker image. It belongs with decision 3: the framework has to work with whichever option wins.
+
+| Option | Good | Costs |
+| --- | --- | --- |
+| Compile with `tsc` to JavaScript, run the output | The classic setup, works with every TypeScript feature | A build step and a `dist/` folder. What runs is not the file you wrote |
+| A loader such as `tsx` | Runs `.ts` directly, every feature works | An extra tool between Node and your code |
+| Node type stripping | No build step and no extra tool: `node src/server.ts` | Only erasable syntax: no enums, no parameter properties. Imports need `.ts` extensions. No type checking at runtime, so `tsc --noEmit` runs separately |
+
 ### Can wait until week 4
 
 These matter once code is scaffolded. List them now, decide them in week 4.
@@ -190,3 +156,5 @@ An item comes back only when its trigger happens, never just because it is on th
 | Review leftovers | Small doc fixes from the 11 November architecture review: capacity as a consequence in ADR-008, the availability check through business logic in diagram 03, an Asset → Incident edge in diagram 02, and a Customer definition that covers reservations made by operations. | New | Phase 2 starts |
 | Allocation properties | Do allocations need their own properties, such as status, time or who made them? | Deferred | Phase 3 (allocation) starts |
 | Domain layers | Customer, operational and financial layers as architectural boundaries. | Exploratory, see [04_domain-layers.md](../architecture/diagrams/04_domain-layers.md) | Implementation shows where the real boundaries are |
+| Shared domain package | Should business rules move from the backend into a shared package, so a frontend can use the same rule? | Backend for now, see [ADR-010](../architecture/architecture-decisions/ADR-010-monorepo-with-pnpm-and-turborepo.md) | A frontend needs the same rule for instant feedback |
+| Content management | Should the customer app get a headless CMS such as Sanity for editorial content: rental location pages, photos, FAQ? It may only hold editorial content, linked by ID, never a copy of domain data such as products, prices or availability. | New | The customer app design (design track, Phase 2–3) shows which content non-developers need to edit |

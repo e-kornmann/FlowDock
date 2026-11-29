@@ -269,3 +269,53 @@ Also found that ADR-002 said a reservation needs available assets, while ADR-006
 - Open questions live in the roadmap, not in the journal.
 - Accepted ADRs never contradict each other or the business rules.
 - FlowDock starts with one hub and four rental locations.
+
+---
+---
+
+
+> 2026-11-29
+
+
+## Learned
+
+### Monorepo tools stack on top of each other
+
+pnpm workspaces install dependencies and link the apps and packages. Turborepo sits on top: it only decides when our own scripts run, and caches the result. Nx can do more, but its generators write the configuration for you, which hides how the tools underneath work.
+
+---
+
+### A hidden reason undermines an ADR
+
+I want the stack to look good on my CV too. As a hidden rule, that would have made the ADRs give a different reason than the real one. It became a public tie-breaker instead: a technology must solve a problem FlowDock has first, and only among options that do, learning value and market demand decide.
+
+---
+
+### Classes or types plus functions
+
+Classic DDD books model the domain with classes that guard their own rules. In TypeScript, plain types plus functions fit better: data goes to JSON and the database unchanged, and a type that only the checking function can produce does the guarding. A class with only static methods adds nothing a file doesn't already do.
+
+---
+
+### A generic package becomes a junk drawer
+
+The only entry requirement for a `utils` package is "used in two places", so everything ends up there. Packages are named after what they hold, and created only when a second app needs them.
+
+---
+
+### Node runs TypeScript now
+
+Since v24.12, Node strips types itself and runs a `.ts` file without a build step, as long as the code only uses erasable syntax. TypeScript 7 rewrote the compiler in Go, about ten times faster. How the backend runs TypeScript became its own Foundation decision.
+
+
+---
+
+## Decisions Made
+
+- When several technologies solve the problem, learning value and market demand break the tie, openly.
+- FlowDock is a monorepo with pnpm workspaces and Turborepo (ADR-010).
+- Domain logic lives in the backend. It moves to a shared package only when a frontend needs the same rule.
+- The domain is modelled with types and functions, without classes (ADR-011).
+- No generic `utils` package.
+- A headless CMS such as Sanity is parked until the customer app design shows which content needs editing.
+- The six-week plan moved two weeks to match reality.

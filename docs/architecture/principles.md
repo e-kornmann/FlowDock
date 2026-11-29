@@ -29,7 +29,7 @@ We avoid complexity without a clear reason.
 
 Technology decisions are documented through ADRs.
 
-A popular technology is not automatically the right choice.
+A popular technology is not automatically the right choice. Only among options that solve the problem do learning value and market demand decide, see the [ground rules](../about/flowdock.md#ground-rules).
 
 
 ## Document important decisions
