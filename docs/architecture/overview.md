@@ -83,6 +83,12 @@ Responsibilities:
 
 Multiple applications can communicate with the same backend through HTTP APIs.
 
+Technology:
+
+- Hono on Node: [ADR-012](architecture-decisions/ADR-012-hono-as-backend-framework.md)
+- A REST API with JSON, with a typed client for the TypeScript apps: [ADR-013](architecture-decisions/ADR-013-rest-api-with-hono-rpc-client.md)
+- TypeScript run directly by Node, without a build step: [ADR-014](architecture-decisions/ADR-014-node-type-stripping.md)
+
 Domain code is written as types and functions, without classes: [ADR-011](architecture-decisions/ADR-011-model-the-domain-with-types-and-functions.md).
 
 ---

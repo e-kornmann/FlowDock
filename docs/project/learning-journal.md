@@ -319,3 +319,45 @@ Since v24.12, Node strips types itself and runs a `.ts` file without a build ste
 - No generic `utils` package.
 - A headless CMS such as Sanity is parked until the customer app design shows which content needs editing.
 - The six-week plan moved two weeks to match reality.
+
+---
+---
+
+
+> 2026-11-30
+
+
+## Learned
+
+### tRPC hides HTTP
+
+tRPC looked simpler, and in code it is. But it chooses the URLs and status codes, wraps every response in its own format and batches calls into one request. The Hono RPC client gives the same end-to-end types on top of normal REST routes, so designing the API and reading the Network tab stay part of the work.
+
+---
+
+### Booming is not the same as job adverts
+
+Hono's npm downloads grew more than eightfold in a year, while Express, Fastify and NestJS each grew by about 40%. Job adverts follow existing codebases, so they lag behind adoption. Download counts also include CI pipelines and transitive installs, so year-on-year growth says more than the absolute numbers.
+
+---
+
+### Erasable syntax
+
+Node strips types by replacing them with spaces, so only TypeScript that leaves valid, unchanged JavaScript behind can run: no enums, parameter properties, runtime namespaces or decorators. An `as const` array with a derived union type replaces an enum. Type-only imports need `import type`, because Node handles each file on its own and can't tell a type from a value. Because types become spaces of the same length, stack traces point to the right line without source maps.
+
+---
+
+### Conventions are not ADRs
+
+How constants are written changes nothing in the system's structure, so it became a Claude rule for TypeScript files instead of an ADR. The domain constant is the source, and Zod schemas at the API edge are derived from it, so the domain doesn't depend on Zod.
+
+
+---
+
+## Decisions Made
+
+- The backend uses Hono on Node (ADR-012).
+- The backend offers a REST API with JSON, and TypeScript apps call it through the Hono RPC client (ADR-013).
+- The backend runs its TypeScript with Node type stripping, with no build step (ADR-014).
+- Constants are `as const` arrays with a derived type. Zod schemas are derived from them at the API edge.
+- An independent API contract and n8n workflow automation are parked until their triggers happen.

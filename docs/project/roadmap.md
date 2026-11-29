@@ -72,24 +72,11 @@ These are the decisions to make, with the alternatives and their costs. Each one
 
 ### 3. Backend framework
 
-**Why:** the backend needs HTTP handling, routing and validation. The [principle](../architecture/principles.md#keep-business-logic-independent-from-frameworks) is that business logic stays independent from the framework, so the framework lives at the edge.
-
-| Option | Good | Costs |
-| --- | --- | --- |
-| Express | Best known, huge ecosystem, minimal | Old design. No built-in types or validation |
-| Fastify | Fast, schema validation and TypeScript support built in | A plugin system to learn |
-| Hono | Small and modern, uses web standard requests and responses | Smaller ecosystem |
-| NestJS | Structure out of the box: modules, dependency injection | Heavy abstractions and decorators that hide what happens. That conflicts with "do not hide complexity" |
+**Decided:** Hono, see [ADR-012](../architecture/architecture-decisions/ADR-012-hono-as-backend-framework.md).
 
 ### 4. API style
 
-**Why:** [ADR-005](../architecture/architecture-decisions/ADR-005-separate-frontend-and-backend-services.md) says the apps talk to the backend over HTTP, but not in which style.
-
-| Option | Good | Costs |
-| --- | --- | --- |
-| REST with JSON | Universal and on every job. Fits the learning goal "what happens after `fetch`" | Request and response types must be kept in sync by hand, or generated (OpenAPI) |
-| tRPC | Types shared end to end without code generation | Ties every client to TypeScript and the backend code. Hides HTTP, which is something to learn |
-| GraphQL | Clients ask for exactly the data they need | Much extra complexity for two clients |
+**Decided:** REST with JSON and the Hono RPC client, see [ADR-013](../architecture/architecture-decisions/ADR-013-rest-api-with-hono-rpc-client.md).
 
 ### 5. Data access and migrations
 
@@ -114,13 +101,7 @@ These are the decisions to make, with the alternatives and their costs. Each one
 
 ### 7. How the backend runs TypeScript
 
-**Why:** Node only ran JavaScript until recently. Since v24.12 it can strip types and run a `.ts` file directly. That decides whether the backend needs a build step, in development and in its Docker image. It belongs with decision 3: the framework has to work with whichever option wins.
-
-| Option | Good | Costs |
-| --- | --- | --- |
-| Compile with `tsc` to JavaScript, run the output | The classic setup, works with every TypeScript feature | A build step and a `dist/` folder. What runs is not the file you wrote |
-| A loader such as `tsx` | Runs `.ts` directly, every feature works | An extra tool between Node and your code |
-| Node type stripping | No build step and no extra tool: `node src/server.ts` | Only erasable syntax: no enums, no parameter properties. Imports need `.ts` extensions. No type checking at runtime, so `tsc --noEmit` runs separately |
+**Decided:** Node type stripping, see [ADR-014](../architecture/architecture-decisions/ADR-014-node-type-stripping.md).
 
 ### Can wait until week 4
 
@@ -130,7 +111,6 @@ These matter once code is scaffolded. List them now, decide them in week 4.
 | --- | --- | --- |
 | Test framework | Week 5 and 6 need tests | Vitest, Jest, `node:test` |
 | Lint and format | Consistent code from the first file | ESLint with Prettier, Biome |
-| Where shared types live | Depends on decisions 1 and 4 | A shared package in the monorepo, or types generated from an API schema |
 
 ---
 
@@ -157,4 +137,6 @@ An item comes back only when its trigger happens, never just because it is on th
 | Allocation properties | Do allocations need their own properties, such as status, time or who made them? | Deferred | Phase 3 (allocation) starts |
 | Domain layers | Customer, operational and financial layers as architectural boundaries. | Exploratory, see [04_domain-layers.md](../architecture/diagrams/04_domain-layers.md) | Implementation shows where the real boundaries are |
 | Shared domain package | Should business rules move from the backend into a shared package, so a frontend can use the same rule? | Backend for now, see [ADR-010](../architecture/architecture-decisions/ADR-010-monorepo-with-pnpm-and-turborepo.md) | A frontend needs the same rule for instant feedback |
+| Independent API contract | Should the API get a contract that doesn't depend on the backend code, as OpenAPI or a `packages/api-contract`? | Not needed: TypeScript apps get their types from the routes, see [ADR-013](../architecture/architecture-decisions/ADR-013-rest-api-with-hono-rpc-client.md) | A client outside TypeScript, or the customer app needs a contract of its own |
+| Workflow automation (n8n) | Should FlowDock use n8n for automations around the backend, such as confirmation emails, driver notifications, weather alerts or AI agent workflows? It may only call the backend API and react to its events, never hold business rules. | New | FlowDock needs to react to events with messages or integrations with external tools, at the latest in Phase 7 |
 | Content management | Should the customer app get a headless CMS such as Sanity for editorial content: rental location pages, photos, FAQ? It may only hold editorial content, linked by ID, never a copy of domain data such as products, prices or availability. | New | The customer app design (design track, Phase 2–3) shows which content non-developers need to edit |
