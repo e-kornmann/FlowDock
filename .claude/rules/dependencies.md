@@ -16,7 +16,7 @@ Upgrade only after Elton agrees, as a commit of its own (`build(deps): upgrade d
 
 ## Minor and patch versions
 
-Semver promises that minor and patch versions of stable releases don't break anything, so they need no question per package. When Elton asks, or at the start of a new week, update them together with `pnpm update`. The type check and the tests must pass, and the result is one commit: `build(deps): update dependencies`.
+Semver promises that minor and patch versions of stable releases don't break anything, so they need no question per package. At the start of a new week, suggest updating them. When Elton agrees, update them together with `pnpm update`. The type check and the tests must pass, and the result is one commit: `build(deps): update dependencies`.
 
 ## Security
 
