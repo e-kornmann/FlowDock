@@ -31,6 +31,8 @@ See [High Level Architecture](diagrams/01_high-level-architecture.md).
 
 All applications, shared packages, the documentation and the Claude setup live in one repository, managed with pnpm workspaces and Turborepo. Domain logic lives in the backend. Layout and reasoning: [ADR-010](architecture-decisions/ADR-010-monorepo-with-pnpm-and-turborepo.md).
 
+The Node and pnpm versions are pinned with mise: [ADR-017](architecture-decisions/ADR-017-pin-tool-versions-with-mise.md).
+
 ---
 
 ## Customer application (future)
@@ -97,7 +99,9 @@ Domain code is written as types and functions, without classes: [ADR-011](archit
 
 Technology:
 
-- PostgreSQL
+- PostgreSQL: [ADR-002](architecture-decisions/ADR-002-postgresql-over-mongodb.md)
+- Drizzle for data access, with migrations as SQL files: [ADR-015](architecture-decisions/ADR-015-drizzle-for-data-access-and-migrations.md)
+- Moments stored in UTC, calculated in hub time: [ADR-016](architecture-decisions/ADR-016-store-moments-in-utc-calculate-in-hub-time.md)
 
 Responsible for:
 

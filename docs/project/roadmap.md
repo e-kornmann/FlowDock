@@ -80,28 +80,22 @@ These are the decisions to make, with the alternatives and their costs. Each one
 
 ### 5. Data access and migrations
 
-**Why:** week 3 adds PostgreSQL, week 5 needs a schema, a migration and a query. This choice decides how close you stay to SQL.
-
-| Option | Good | Costs |
-| --- | --- | --- |
-| Plain SQL (`pg` or `postgres.js`) plus a migration tool | Learn SQL properly, no magic | Result types written by hand, more boilerplate |
-| Query builder (Kysely) | Type-safe, and it still reads like SQL | Database types must be kept in sync or generated |
-| ORM: Prisma | Schema file, generated client and migrations in one, very popular | Its own schema language. Hides the SQL |
-| ORM: Drizzle | Schema in TypeScript, close to SQL, light | Younger, the API still changes |
+**Decided:** Drizzle, with migrations as SQL files, see [ADR-015](../architecture/architecture-decisions/ADR-015-drizzle-for-data-access-and-migrations.md).
 
 ### 6. How times are stored
 
-**Why:** all times are [local time at the hub](../domain/business-rules.md#booking-and-allocation-deadlines). Rental periods and deadlines must stay correct, also when summer time starts or ends.
-
-| Option | Good | Costs |
-| --- | --- | --- |
-| `timestamptz` (a moment in UTC), plus the hub's time zone on the hub, for example `Europe/Amsterdam` | Every moment is unambiguous. Summer time is handled | Converting to hub time for display and for rules such as "12:00, two days before" |
-| `timestamp` without time zone, in hub time | Simple: what you see is what is stored | Ambiguous in the hour when the clocks change |
-| Date and time as separate columns | Matches how people think: "Saturday, 14:00" | Overlaps and durations become harder to calculate |
+**Decided:** moments in UTC as `timestamptz`, calculated in hub time with `Temporal`, see [ADR-016](../architecture/architecture-decisions/ADR-016-store-moments-in-utc-calculate-in-hub-time.md).
 
 ### 7. How the backend runs TypeScript
 
 **Decided:** Node type stripping, see [ADR-014](../architecture/architecture-decisions/ADR-014-node-type-stripping.md).
+
+### Added along the way
+
+- How domain code is written: types and functions, see [ADR-011](../architecture/architecture-decisions/ADR-011-model-the-domain-with-types-and-functions.md).
+- How tool versions are pinned: mise, see [ADR-017](../architecture/architecture-decisions/ADR-017-pin-tool-versions-with-mise.md).
+
+All Foundation decisions are made.
 
 ### Can wait until week 4
 
@@ -139,4 +133,5 @@ An item comes back only when its trigger happens, never just because it is on th
 | Shared domain package | Should business rules move from the backend into a shared package, so a frontend can use the same rule? | Backend for now, see [ADR-010](../architecture/architecture-decisions/ADR-010-monorepo-with-pnpm-and-turborepo.md) | A frontend needs the same rule for instant feedback |
 | Independent API contract | Should the API get a contract that doesn't depend on the backend code, as OpenAPI or a `packages/api-contract`? | Not needed: TypeScript apps get their types from the routes, see [ADR-013](../architecture/architecture-decisions/ADR-013-rest-api-with-hono-rpc-client.md) | A client outside TypeScript, or the customer app needs a contract of its own |
 | Workflow automation (n8n) | Should FlowDock use n8n for automations around the backend, such as confirmation emails, driver notifications, weather alerts or AI agent workflows? It may only call the backend API and react to its events, never hold business rules. | New | FlowDock needs to react to events with messages or integrations with external tools, at the latest in Phase 7 |
+| Automated dependency updates | Should a bot such as Renovate or Dependabot open a pull request for every new dependency version, instead of checking by hand? | Checked by hand, see `.claude/rules/dependencies.md` | CI runs on every pull request (Phase 4) |
 | Content management | Should the customer app get a headless CMS such as Sanity for editorial content: rental location pages, photos, FAQ? It may only hold editorial content, linked by ID, never a copy of domain data such as products, prices or availability. | New | The customer app design (design track, Phase 2–3) shows which content non-developers need to edit |

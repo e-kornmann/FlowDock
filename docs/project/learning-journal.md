@@ -351,6 +351,24 @@ Node strips types by replacing them with spaces, so only TypeScript that leaves 
 
 How constants are written changes nothing in the system's structure, so it became a Claude rule for TypeScript files instead of an ADR. The domain constant is the source, and Zod schemas at the API edge are derived from it, so the domain doesn't depend on Zod.
 
+---
+
+### A release candidate is not a promise
+
+Semver only promises compatibility from 1.0.0 onwards. Between release candidates anything may still change, so Drizzle's RC is pinned exactly and upgraded deliberately. Starting on the RC means possible small breaks now, instead of a certain migration away from the 0.x API later.
+
+---
+
+### `timestamptz` doesn't store a time zone
+
+Despite its name, `timestamptz` stores an exact moment in UTC. "Saturday 14:00 in Amsterdam" and "Saturday 13:00 UTC" are the same value. The time zone belongs on the hub, and rules like "12:00, two days before" are calculated in it with `Temporal`, which handles summer time by design.
+
+---
+
+### Windows searches the system PATH first
+
+mise was installed but unused: its shims weren't on the PATH, and a system-wide Node in Program Files would have won anyway, because Windows searches the system PATH before the user PATH.
+
 
 ---
 
@@ -361,3 +379,8 @@ How constants are written changes nothing in the system's structure, so it becam
 - The backend runs its TypeScript with Node type stripping, with no build step (ADR-014).
 - Constants are `as const` arrays with a derived type. Zod schemas are derived from them at the API edge.
 - An independent API contract and n8n workflow automation are parked until their triggers happen.
+- Data access uses Drizzle, with migrations as SQL files in git (ADR-015).
+- Moments are stored in UTC and calculated in hub time with `Temporal`, so the backend needs Node 26 (ADR-016).
+- mise pins the Node and pnpm versions (ADR-017).
+- Pre-releases are pinned exactly. Major upgrades are proposed first, minor and patch updates are batched, and security fixes are reported straight away.
+- All Foundation decisions are made.

@@ -184,6 +184,7 @@ A hub:
 - Owns assets.
 - Supplies rental locations.
 - Coordinates transport.
+- Has a time zone, for example `Europe/Amsterdam`. All times at the hub and at the rental locations it supplies are in that time zone, see [business-rules.md](business-rules.md#booking-and-allocation-deadlines).
 
 Asset transport between a hub and a rental location is not modeled as its own concept. This is a deliberate simplification to keep the model simple for now — the `Hub --> Rental Location` relationship is sufficient until a real operational need (for example, tracking who transported which asset and when) justifies introducing a dedicated concept.
 
