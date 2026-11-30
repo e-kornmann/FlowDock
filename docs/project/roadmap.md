@@ -49,14 +49,14 @@ The customer app is my [showcase](../about/flowdock.md#showcase). Its design sta
 
 Pace assumption: a few sessions per week alongside a full-time job. Adjust the dates to reality, not the other way around.
 
-| Week | Dates | Goal |
-| --- | --- | --- |
-| 1 | 9–15 Nov | **Close Phase 0.** The docs are restructured and consistent, open domain questions are decided or explicitly deferred, and an implementation-readiness review has passed. |
-| 2 | 30 Nov–6 Dec | **Foundation decisions.** ADRs for repository structure (monorepo or not, package manager), backend framework and data access, including how times are stored. |
-| 3 | 7–13 Dec | **Docker basics through FlowDock.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. |
-| 4 | 14–20 Dec | **Scaffold.** Backend API with a health endpoint, Vite operations app, shared TypeScript and lint setup. First path-scoped Claude rules. |
-| 5 | 21–27 Dec | **First Phase 2 slice.** Products, plus Rental Locations as reference data: schema, migration, read endpoint, tests. |
-| 6 | 28 Dec–3 Jan | **First business rule in code.** Create a reservation with reservation lines and enforce the rental duration rule in framework-independent domain logic with unit tests. Retrospective, then update this roadmap. |
+| Week | Dates | Goal | Status |
+| --- | --- | --- | --- |
+| 1 | 9–15 Nov | **Close Phase 0.** The docs are restructured and consistent, open domain questions are decided or explicitly deferred, and an implementation-readiness review has passed. | Done |
+| 2 | 30 Nov–6 Dec | **Foundation decisions.** ADRs for repository structure (monorepo or not, package manager), backend framework and data access, including how times are stored. | Done, 30 Nov |
+| 3 | 7–13 Dec | **Docker basics through FlowDock.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. | Planned |
+| 4 | 14–20 Dec | **Scaffold.** Backend API with a health endpoint, Vite operations app, shared TypeScript and lint setup. The remaining path-scoped Claude rules, for backend, frontend and database code. Two decisions come first: the test framework (Vitest, Jest or `node:test`), because weeks 5 and 6 need tests, and lint and format (ESLint with Prettier, or Biome), so the code is consistent from the first file. | Planned |
+| 5 | 21–27 Dec | **First Phase 2 slice.** Products, plus Rental Locations as reference data: schema, migration, read endpoint, tests. | Planned |
+| 6 | 28 Dec–3 Jan | **First business rule in code.** Create a reservation with reservation lines and enforce the rental duration rule in framework-independent domain logic with unit tests. Retrospective, then update this roadmap. | Planned |
 
 ---
 
@@ -97,14 +97,19 @@ These are the decisions to make, with the alternatives and their costs. Each one
 
 All Foundation decisions are made.
 
-### Can wait until week 4
+### Brand basics
 
-These matter once code is scaffolded. List them now, decide them in week 4.
+With the decisions done on 30 November, the rest of the week goes to the [design track](#design-track) for Phase 1: logo, colours and typography. The operations app will use them too.
 
-| Decision | Why | Options |
-| --- | --- | --- |
-| Test framework | Week 5 and 6 need tests | Vitest, Jest, `node:test` |
-| Lint and format | Consistent code from the first file | ESLint with Prettier, Biome |
+Brand results get their own home in `docs/` once the first one exists, with a row in the documentation table.
+
+**Done when:**
+
+- [x] All Foundation decisions are accepted ADRs
+- [x] Node and pnpm run in the pinned versions locally
+- [ ] Logo
+- [ ] Colour palette
+- [ ] Typography
 
 ---
 
