@@ -101,14 +101,14 @@ All Foundation decisions are made.
 
 With the decisions done on 30 November, the rest of the week goes to the [design track](#design-track) for Phase 1: logo, colours and typography. The operations app will use them too.
 
-Brand results get their own home in `docs/` once the first one exists, with a row in the documentation table.
+Brand results live in [brand.md](../design/brand.md).
 
 **Done when:**
 
 - [x] All Foundation decisions are accepted ADRs
 - [x] Node and pnpm run in the pinned versions locally
 - [ ] Logo
-- [ ] Colour palette
+- [x] Colour palette
 - [ ] Typography
 
 ---

@@ -384,3 +384,24 @@ mise was installed but unused: its shims weren't on the PATH, and a system-wide 
 - mise pins the Node and pnpm versions (ADR-017).
 - Pre-releases are pinned exactly. Major upgrades are proposed first, minor and patch updates are batched, and security fixes are reported straight away.
 - All Foundation decisions are made.
+
+---
+---
+
+
+> 2026-12-06
+
+
+## Learned
+
+### A darker brand colour can fix a contrast problem
+
+Aperol orange is too light for small text on white (3.3:1). The first dark green only reached 4.1:1 as text on an Aperol button. Moving the dark green toward a bluer grachtengroen lifted it to 4.5:1, so the button passes AA without changing the orange.
+
+
+---
+
+## Decisions Made
+
+- The brand palette is Plas: Gracht, Lake, Aperol and Mist ([brand.md](../design/brand.md)).
+- The language of the customer app is parked. The slogan follows from it.

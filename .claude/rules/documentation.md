@@ -14,6 +14,7 @@ Every piece of information has exactly one home. Other places link to it and nev
 | Meaning of domain terms | `docs/domain/domain-language.md` |
 | Domain concepts and their relationships | `docs/domain/domain-model.md` |
 | Business rules | `docs/domain/business-rules.md` |
+| Brand: colours, logo, typography | `docs/design/brand.md` |
 | How the system is structured | `docs/architecture/overview.md` |
 | Architecture principles | `docs/architecture/principles.md` |
 | Decisions and their reasoning | `docs/architecture/architecture-decisions/ADR-*.md` |
