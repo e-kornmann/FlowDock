@@ -456,3 +456,5 @@ Navy text on Aperol passed AA, but it was unpleasant to look at. The contrast ra
 - The apps are light mode only, with Mist dominant, Navy second and Cobalt for actions.
 - Navy is now `#211F4D`, Cobalt `#5C5CF5` and Mist `#F7F7FD`, a light look inspired by [Fontsource](https://fontsource.org/) ([brand.md](../design/brand.md)). This replaces the values from earlier today.
 - Screen colours don't have to match the Pantone swatch exactly.
+- The name is always written flowdock™, in lowercase.
+- Headings use Chakra Petch, 400 when large and 500 when smaller. All other text uses Onest 400 and 500. Heavier text looked too loud. SFT Sushka and Factor A were tried, but they need a paid license for a public repository or website.

@@ -3,42 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FlowDock brand preview</title>
+<title>flowdock™ brand preview</title>
 <link rel="icon" href="favicon_pos.svg">
 <link rel="stylesheet" href="fonts/chakra-petch/chakra-petch.css">
+<link rel="stylesheet" href="fonts/onest/onest.css">
 <style>
-:root { color-scheme: light; --mist: #f7f7fd; --navy: #211f4d; --cobalt: #5c5cf5; --cobalt-hover: #4a4ae0; --wrap: #6666ff; --line: #e1e1f2; }
+:root { color-scheme: light; --mist: #f7f7fd; --navy: #211f4d; --cobalt: #5c5cf5; --cobalt-hover: #4a4ae0; --line: #e1e1f2; }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0 auto; max-width: 1240px; padding: 40px max(4vw, 16px) 64px; color: var(--navy); background: var(--mist); font: 400 17px/1.55 "Chakra Petch", system-ui, sans-serif; }
+body { margin: 0 auto; max-width: 1240px; padding: 40px max(4vw, 16px) 64px; color: var(--navy); background: var(--mist); font: 400 17px/1.55 "Onest", system-ui, sans-serif; }
 section { margin-top: 64px; }
-h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.05; margin: 0 0 12px; }
-h2 { font-size: 28px; line-height: 1.2; margin: 0 0 20px; }
+h3, b { font-weight: 500; }
+h1, h2 { font-weight: 400; font-family: "Chakra Petch", system-ui, sans-serif; color: var(--cobalt); }
+h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; margin: 0 0 12px; }
+h2 { font-weight: 500; font-size: 32px; line-height: 1.15; margin: 0 0 20px; }
 h3 { font-size: 20px; line-height: 1.3; margin: 0; }
+.tm { font-weight: 300; font-size: 0.45em; line-height: 0; vertical-align: 0.75em; }
 p { margin: 0; max-width: 62ch; }
 a { color: var(--cobalt); }
 img { display: block; width: 100%; }
-button { font: 600 17px "Chakra Petch", system-ui, sans-serif; min-height: 48px; padding: 0 22px; border: 2px solid var(--cobalt); border-radius: 6px; color: #fff; background: var(--cobalt); cursor: pointer; }
+button { font: 500 17px "Onest", system-ui, sans-serif; min-height: 48px; padding: 0 22px; border: 2px solid var(--cobalt); border-radius: 6px; color: #fff; background: var(--cobalt); cursor: pointer; }
 button:hover { background: var(--cobalt-hover); border-color: var(--cobalt-hover); }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 button.outline { color: var(--cobalt); background: transparent; }
 button.outline:hover { color: #fff; background: var(--cobalt); }
 .navy button { color: var(--navy); background: #fff; border-color: #fff; }
+.navy button:hover { background: var(--line); border-color: var(--line); }
+.navy button.outline { color: #fff; background: transparent; border-color: #fff; }
+.navy button.outline:hover { color: var(--navy); background: #fff; }
 .navy a { color: #fff; }
 .navy :focus-visible { outline-color: #fff; }
 
-.app { margin-top: 40px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 8px 28px; border-bottom: 1px solid var(--line); }
-.bar img { width: 150px; margin: -4px auto -4px -14px; }
-.bar a { color: var(--navy); text-decoration: none; padding: 10px 0; }
-.bar a.on { color: var(--cobalt); font-weight: 600; box-shadow: inset 0 -3px var(--cobalt); }
+/* Folder tabs: the selected tab flows into the panel with an outward curve at each bottom corner. */
+.tabs { --r: 14px; --edge: var(--line); --surface: var(--mist); margin-top: 40px; }
+[role="tablist"] { display: flex; }
+[role="tab"], [role="tab"]:hover { position: relative; min-height: 48px; padding: 8px 20px; border: 1px solid transparent; border-bottom: 0; border-radius: var(--r) var(--r) 0 0; color: var(--navy); background: none; font-weight: 400; }
+[role="tab"]:hover { color: var(--cobalt); }
+[role="tab"]:focus-visible { outline-offset: -5px; }
+[role="tabpanel"] { border: 1px solid var(--edge); border-radius: var(--r); background: var(--surface); }
+/* One pixel taller, so it covers the panel's edge and the two read as one shape. */
+[role="tab"][aria-selected="true"] {
+  min-height: 49px; margin-bottom: -1px; border-color: var(--edge); color: var(--cobalt); background: var(--surface); font-weight: 500;
+  &::before, &::after {
+    content: ""; position: absolute; bottom: 0; width: var(--r); height: var(--r);
+    background: radial-gradient(circle at var(--x) 0, transparent calc(var(--r) - 1.2px), var(--edge) calc(var(--r) - 0.8px) calc(var(--r) - 0.2px), var(--surface) calc(var(--r) + 0.2px));
+  }
+  &::before { right: 100%; --x: 0%; }
+  &::after { left: 100%; --x: 100%; }
+}
+/* The first tab sits on the panel's corner: square it off and drop that curve. */
+.tabs:has([role="tab"]:first-child[aria-selected="true"]) {
+  [role="tabpanel"] { border-top-left-radius: 0; }
+  [role="tab"][aria-selected="true"]::before { content: none; }
+}
 .main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; padding: 36px 28px; align-items: start; }
 .main > div { display: grid; gap: 16px; }
-.main h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin: 0; }
+.main h2 { color: var(--navy); font-size: clamp(28px, 3.5vw, 36px); margin: 0; }
 .card { border: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding: 18px 20px; background: #fff; border-radius: 10px; }
 .sum { border: 1px solid var(--line); display: grid; gap: 14px; padding: 24px; background: #fff; border-radius: 10px; }
 .line { display: flex; justify-content: space-between; gap: 12px; }
-.total { padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; font-size: 20px; }
-.foot { padding: 20px 28px; }
+.total { padding-top: 14px; border-top: 1px solid var(--line); font-weight: 500; font-size: 20px; }
+html { overflow-x: clip; }
+footer { margin: 72px calc(50% - 50vw) -64px; }
+footer h2 { color: #fff; }
+.foot { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: end; max-width: 1240px; margin: 0 auto; padding: 56px max(4vw, 16px); }
+.sign { display: grid; gap: 8px; justify-items: end; text-align: right; }
+.sign img { width: min(100%, 280px); margin-right: -28px; }
 .navy { background: var(--navy); color: #fff; }
 
 .palette { display: grid; grid-template-columns: 7fr 2fr 1.4fr; }
@@ -49,37 +78,61 @@ button.outline:hover { color: #fff; background: var(--cobalt); }
 .tile { padding: 24px; display: grid; align-content: center; justify-items: start; gap: 16px; min-height: 180px; border-radius: 10px; }
 .mist { border: 1px solid var(--line); }
 .white { border: 1px solid var(--line); background: #fff; }
-.wrap { background: var(--wrap); color: #fff; font-size: 22px; font-weight: 700; }
-.weights p { font-size: clamp(24px, 4vw, 38px); line-height: 1.35; max-width: none; }
-.weights small { font-size: 15px; font-weight: 400; }
-@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } .palette { grid-template-columns: minmax(0, 1fr); } .palette div { min-height: 110px; } .palette div:first-child { min-height: 260px; } }
+.logos .tile { padding: 0; overflow: hidden; }
+.weights p { font-size: clamp(17px, 4vw, 20px); line-height: 1.35; max-width: none; }
+.weights small { font-size: 12px; font-weight: 400; }
+@media (max-width: 480px) { [role="tab"], [role="tab"]:hover { padding: 8px 9px; font-size: 14px; } }
+@media (max-width: 760px) { .foot { grid-template-columns: minmax(0, 1fr); } .sign { justify-items: start; text-align: left; } .sign img { margin: 0 0 0 -26px; } .main { grid-template-columns: minmax(0, 1fr); } .palette { grid-template-columns: minmax(0, 1fr); } .palette div { min-height: 110px; } .palette div:first-child { min-height: 260px; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>FlowDock brand preview</h1>
+  <h1>flowdock<span class="tm">™</span> brand preview</h1>
   <p>A visual check of the colours, logo and type. The rules are in <a href="brand.md">brand.md</a>. The screen below is an example, not a design decision.</p>
 </header>
 
-<div class="app">
-  <div class="bar"><img src="fwdk_pos.svg" alt="FWDK"><a class="on" href="#products">Products</a><a href="#type">Rental locations</a><a href="#type">My reservations</a></div>
-  <div class="main" id="products">
-    <div>
-      <h2>Your day on the lake</h2>
-      <p>Loosdrecht, Saturday 12 June, 10:00 to 16:00</p>
-      <div class="card"><div><h3>SUP board</h3><p>€ 35,00 per day</p></div><button class="outline" type="button">Add</button></div>
-      <div class="card"><div><h3>Catamaran with motor kit</h3><p>€ 145,00 per day</p></div><button class="outline" type="button">Add</button></div>
-    </div>
-    <div class="sum">
-      <h3>Your reservation</h3>
-      <div class="line"><span>2 × SUP board</span><span>€ 70,00</span></div>
-      <div class="line"><span>1 × Catamaran</span><span>€ 145,00</span></div>
-      <div class="line total"><span>Total</span><span>€ 215,00</span></div>
-      <button type="button">Book now</button>
-      <a href="#type">Add participants</a>
+<div class="tabs">
+  <div role="tablist" aria-label="Example screen">
+    <button type="button" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="true">Products</button>
+    <button type="button" role="tab" id="tab-locations" aria-controls="panel-locations" aria-selected="false" tabindex="-1">Rental locations</button>
+    <button type="button" role="tab" id="tab-reservations" aria-controls="panel-reservations" aria-selected="false" tabindex="-1">My reservations</button>
+  </div>
+  <div role="tabpanel" id="panel-products" aria-labelledby="tab-products" tabindex="0">
+    <div class="main">
+      <div>
+        <h2>Your day on the lake</h2>
+        <p>Loosdrecht, Saturday 12 June, 10:00 to 16:00</p>
+        <div class="card"><div><h3>SUP board</h3><p>€ 35,00 per day</p></div><button class="outline" type="button">Add</button></div>
+        <div class="card"><div><h3>Catamaran with motor kit</h3><p>€ 145,00 per day</p></div><button class="outline" type="button">Add</button></div>
+      </div>
+      <div class="sum">
+        <h3>Your reservation</h3>
+        <div class="line"><span>2 × SUP board</span><span>€ 70,00</span></div>
+        <div class="line"><span>1 × Catamaran</span><span>€ 145,00</span></div>
+        <div class="line total"><span>Total</span><span>€ 215,00</span></div>
+        <button type="button">Book now</button>
+        <a href="#type">Add participants</a>
+      </div>
     </div>
   </div>
-  <div class="foot navy">Water sports and leisure gear. <a href="#type">Contact</a></div>
+  <div role="tabpanel" id="panel-locations" aria-labelledby="tab-locations" tabindex="0" hidden>
+    <div class="main">
+      <div>
+        <h2>Pick your lake</h2>
+        <p>Where would you like to start?</p>
+        <div class="card"><div><h3>Loosdrecht</h3><p>SUP boards and catamarans</p></div><button class="outline" type="button">Choose</button></div>
+      </div>
+    </div>
+  </div>
+  <div role="tabpanel" id="panel-reservations" aria-labelledby="tab-reservations" tabindex="0" hidden>
+    <div class="main">
+      <div>
+        <h2>See you on the water</h2>
+        <p>Your upcoming reservation</p>
+        <div class="card"><div><h3>Loosdrecht, Saturday 12 June</h3><p>2 × SUP board, 1 × Catamaran</p></div><button class="outline" type="button">Change</button></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <section>
@@ -96,35 +149,60 @@ button.outline:hover { color: #fff; background: var(--cobalt); }
   <div class="grid">
     <div class="tile mist"><button type="button">Main action</button><button class="outline" type="button">Other action</button><a href="#type">Link on Mist</a></div>
     <div class="tile white"><button type="button">Main action</button><button class="outline" type="button">Other action</button><a href="#type">Link on white</a></div>
-    <div class="tile navy"><button type="button">Main action</button><a href="#type">Link on Navy</a></div>
+    <div class="tile navy"><button type="button">Main action</button><button class="outline" type="button">Other action</button><a href="#type">Link on Navy</a></div>
   </div>
 </section>
 
 <section>
   <h2>Logo</h2>
-  <div class="grid">
+  <div class="grid logos">
     <div class="tile mist"><img src="fwdk_pos.svg" alt="FWDK wordmark in navy"></div>
-    <div class="tile white"><img src="favicon_pos.svg" alt="Mark in navy"></div>
-    <div class="tile navy"><img src="favicon_neg.svg" alt="Mark in white"></div>
+    <div class="tile mist"><img src="favicon_pos.svg" alt="Mark in navy"></div>
+    <div class="tile navy"><img src="favicon_neg.svg" alt="Mark in Mist on a Navy tile"></div>
   </div>
 </section>
 
-<section>
-  <h2>Cobalt on screen and on the truck</h2>
-  <div class="grid">
-    <div class="tile cobalt"><h3>Web and apps<br>#5C5CF5</h3></div>
-    <div class="tile wrap">Vehicle wraps<br>Close to #6666FF</div>
+<footer class="navy">
+  <div class="foot">
+    <div id="type" class="weights">
+      <h2>Typography</h2>
+      <p style="font-family:'Chakra Petch'">Your day on the lake <small style="font-family:Onest">Chakra Petch 400, large headings</small></p>
+      <p style="font-family:'Chakra Petch';font-weight:500">Your day on the lake <small style="font-family:Onest">Chakra Petch 500, smaller headings</small></p>
+      <p style="font-weight:400">Your day on the lake <small>Onest 400, the default for everything</small></p>
+      <p style="font-weight:500">Your day on the lake <small>Onest 500, small titles and buttons</small></p>
+      <p>€ 145,00 · 0123456789 · 09:30</p>
+      <p>Één café, reünie, Şahin, Kowalski, Łukasz</p>
+    </div>
+    <div class="sign">
+      <img src="fwdk_neg.svg" alt="FWDK">
+      <p>Water sports and leisure gear</p>
+      <a href="#panel-products">Contact</a>
+    </div>
   </div>
-</section>
+</footer>
+<script>
+const tabs = [...document.querySelectorAll('[role="tab"]')];
 
-<section id="type" class="weights">
-  <h2>Chakra Petch</h2>
-  <p style="font-weight:400">Your day on the lake <small>400, body text</small></p>
-  <p style="font-weight:500">Your day on the lake <small>500, labels</small></p>
-  <p style="font-weight:600">Your day on the lake <small>600, buttons and subheadings</small></p>
-  <p style="font-weight:700">Your day on the lake <small>700, headings</small></p>
-  <p>€ 145,00 · 0123456789 · 09:30</p>
-  <p>Één café, reünie, Şahin, Kowalski, Łukasz</p>
-</section>
+function select(tab) {
+  for (const t of tabs) {
+    const selected = t === tab;
+    t.setAttribute("aria-selected", selected);
+    t.tabIndex = selected ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !selected;
+  }
+}
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => select(tab));
+  tab.addEventListener("keydown", (event) => {
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1 + tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const target = tabs[next % tabs.length];
+    select(target);
+    target.focus();
+  });
+});
+</script>
 </body>
 </html>
