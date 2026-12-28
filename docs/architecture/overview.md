@@ -33,7 +33,7 @@ All applications, shared packages, the documentation and the Claude setup live i
 
 The Node and pnpm versions are pinned with mise: [ADR-017](architecture-decisions/ADR-017-pin-tool-versions-with-mise.md).
 
-Code is checked with ESLint, Prettier and strict TypeScript settings: [ADR-018](architecture-decisions/ADR-018-eslint-prettier-and-strict-typescript.md).
+Code is checked with ESLint, Prettier and strict TypeScript settings: [ADR-018](architecture-decisions/ADR-018-eslint-prettier-and-strict-typescript.md). Tests run with Vitest: [ADR-019](architecture-decisions/ADR-019-vitest-as-test-framework.md).
 
 ---
 
