@@ -1,4 +1,4 @@
-# FlowDock Domain Language
+# flowdock™ Domain Language
 
 ## Customer
 
@@ -68,7 +68,7 @@ The moment by which every reservation line that requires physical equipment must
 
 ## Product
 
-Something FlowDock offers for rental or purchase.
+Something flowdock™ offers for rental or purchase.
 
 The current products: [business-rules.md](business-rules.md#products).
 
@@ -82,7 +82,7 @@ The number of participants that one unit of a product takes. Which products have
 
 ## Asset
 
-A physical item owned by FlowDock.
+A physical item owned by flowdock™.
 
 Examples:
 
@@ -122,13 +122,13 @@ Loosdrecht Rental Location
 
 ## Operations
 
-The FlowDock staff who manage reservations, allocations and assets. Operations handles reservation changes and late reservations. Drivers carry out the work on location and are not part of operations.
+The flowdock™ staff who manage reservations, allocations and assets. Operations handles reservation changes and late reservations. Drivers carry out the work on location and are not part of operations.
 
 ---
 
 ## Driver
 
-A person who performs operational tasks for FlowDock, such as transporting assets and handling incidents.
+A person who performs operational tasks for flowdock™, such as transporting assets and handling incidents.
 
 What drivers may and may not do: [business-rules.md](business-rules.md#drivers).
 

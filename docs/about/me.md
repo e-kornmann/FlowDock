@@ -27,7 +27,7 @@ What I enjoy most about software development is taking a complex problem and bri
 
 **AI in software development.** At first I was wary of AI. I was afraid it would take away the creative puzzling, the part of the job I enjoy most. I've since found that you don't lose control, as long as you use AI deliberately.
 
-**Current focus: context engineering.** Not writing better prompts, but giving AI the right context, information and structure so it can act as a sparring partner in software design: architecture, domain modelling and recording decisions before any code is written. FlowDock is where I practise this.
+**Current focus: context engineering.** Not writing better prompts, but giving AI the right context, information and structure so it can act as a sparring partner in software design: architecture, domain modelling and recording decisions before any code is written. flowdock™ is where I practise this.
 
 **Career direction.** I'm exploring growth toward AI engineering and platform engineering. I'm deliberately not choosing yet. First I'm building the foundation both need (Docker, Linux, HTTP and networking, CI/CD) so I can choose based on experience rather than on what sounds most interesting today.
 

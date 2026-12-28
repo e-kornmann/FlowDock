@@ -6,7 +6,7 @@
 ---
 ## Context
 
-FlowDock is a reservation and fleet management platform.
+flowdock™ is a reservation and fleet management platform.
 
 The domain contains many related entities, including:
 
@@ -26,7 +26,7 @@ The system needs to maintain relationships between assets, hubs, rental location
 For example:
 
 - A product represents something a customer can rent.
-- A physical asset represents a specific item owned by FlowDock.
+- A physical asset represents a specific item owned by flowdock™.
 - An asset belongs to a hub.
 - A rental location receives assets from a hub.
 - A reservation is made for a specific rental location.
@@ -41,13 +41,13 @@ Many business operations require strong consistency. For example:
 
 ## Decision
 
-PostgreSQL will be used as the primary database for FlowDock.
+PostgreSQL will be used as the primary database for flowdock™.
 
 ---
 
 ## Rationale
 
-A relational database models the FlowDock domain naturally.
+A relational database models the flowdock™ domain naturally.
 
 PostgreSQL provides:
 
@@ -92,7 +92,7 @@ Advantages
 
 Reason not chosen
 
-FlowDock contains many interconnected entities and transactional business rules. Modelling these relationships in MongoDB would increase application complexity and make consistency harder to guarantee.
+flowdock™ contains many interconnected entities and transactional business rules. Modelling these relationships in MongoDB would increase application complexity and make consistency harder to guarantee.
 
 ### SQLite
 
@@ -104,4 +104,4 @@ Advantages
 
 Reason not chosen
 
-SQLite is ideal for small local applications, but FlowDock is designed as a multi-user platform that will later explore Docker, CI/CD and Kubernetes. PostgreSQL better represents a production environment.
+SQLite is ideal for small local applications, but flowdock™ is designed as a multi-user platform that will later explore Docker, CI/CD and Kubernetes. PostgreSQL better represents a production environment.

@@ -20,14 +20,14 @@ Domain data crosses boundaries all the time. It travels as JSON over HTTP ([ADR-
 
 ## Decision
 
-FlowDock models its domain with types and functions.
+flowdock™ models its domain with types and functions.
 
 - Domain concepts are TypeScript types that hold plain data, with no methods.
 - Business rules are functions. They don't change their input. They return a result or new data.
 - When a rule must not be skipped, a type enforces it. The function that checks the rule returns its own type, for example a validated reservation line, and functions that need checked data accept only that type.
 - No classes for domain concepts, and no classes that only group static functions. A file groups related functions.
 
-Using classes from libraries, such as a database pool or `URL`, is always allowed. FlowDock writes its own classes only outside the domain, where a library or the language requires one, such as error types or a React error boundary.
+Using classes from libraries, such as a database pool or `URL`, is always allowed. flowdock™ writes its own classes only outside the domain, where a library or the language requires one, such as error types or a React error boundary.
 
 ---
 
@@ -55,7 +55,7 @@ Using classes from libraries, such as a database pool or `URL`, is always allowe
 - Nothing in the language ties data to its rules. Code can build a reservation without calling the rule. Types that only the checking function can produce close most of that gap. Review closes the rest.
 - Types that only one function can produce are a pattern to learn.
 - Most DDD books show classes with behaviour, in Java or C#. Their examples need translating.
-- Returning new data instead of changing it means copying. At FlowDock's scale that cost doesn't matter.
+- Returning new data instead of changing it means copying. At flowdock™'s scale that cost doesn't matter.
 
 ---
 
@@ -70,7 +70,7 @@ Advantages:
 
 Reason not chosen:
 
-Every boundary would need to turn JSON and database rows into objects and back again. That is more code with no business value, and it goes against the TypeScript ecosystem FlowDock is built in.
+Every boundary would need to turn JSON and database rows into objects and back again. That is more code with no business value, and it goes against the TypeScript ecosystem flowdock™ is built in.
 
 ### Classes for central concepts, types for the rest
 

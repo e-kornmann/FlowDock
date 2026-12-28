@@ -7,7 +7,7 @@
 
 ## Context
 
-FlowDock consists of multiple applications that interact with the same business domain.
+flowdock™ consists of multiple applications that interact with the same business domain.
 
 Examples:
 
@@ -32,7 +32,7 @@ The system also aims to explore professional software engineering practices, inc
 
 ## Decision
 
-FlowDock will use separate frontend applications and backend services.
+flowdock™ will use separate frontend applications and backend services.
 
 The frontend applications are responsible for:
 
@@ -102,7 +102,7 @@ Advantages:
 
 Reason not chosen:
 
-FlowDock aims to learn and apply concepts around APIs, service boundaries and platform engineering. A separated architecture provides a better foundation for these goals.
+flowdock™ aims to learn and apply concepts around APIs, service boundaries and platform engineering. A separated architecture provides a better foundation for these goals.
 
 ### Microservices architecture from the beginning
 
@@ -113,4 +113,4 @@ Advantages:
 
 Reason not chosen:
 
-The complexity is not justified at the current stage. FlowDock will start as a modular backend application and only introduce additional services when there is a real need.
+The complexity is not justified at the current stage. flowdock™ will start as a modular backend application and only introduce additional services when there is a real need.

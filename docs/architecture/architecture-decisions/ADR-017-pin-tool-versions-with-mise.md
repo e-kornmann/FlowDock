@@ -7,7 +7,7 @@
 
 ## Context
 
-FlowDock needs specific tool versions: Node 26 for Temporal ([ADR-016](ADR-016-store-moments-in-utc-calculate-in-hub-time.md)) and pnpm for the workspaces ([ADR-010](ADR-010-monorepo-with-pnpm-and-turborepo.md)).
+flowdock™ needs specific tool versions: Node 26 for Temporal ([ADR-016](ADR-016-store-moments-in-utc-calculate-in-hub-time.md)) and pnpm for the workspaces ([ADR-010](ADR-010-monorepo-with-pnpm-and-turborepo.md)).
 
 Other projects on the same machine may need other Node versions. Since Node 25, Node no longer ships Corepack, the tool that used to provide pnpm. So pnpm has to come from somewhere else.
 
@@ -29,10 +29,10 @@ A `mise.toml` at the repository root pins the major versions of Node and pnpm. I
 ## Rationale
 
 - One file pins both Node and pnpm, and it is versioned with the code.
-- Switching between FlowDock and other projects needs no manual steps.
+- Switching between flowdock™ and other projects needs no manual steps.
 - It replaces Corepack for installing pnpm.
 - mise is already installed on the development machine.
-- With the tie-breaker from the [ground rules](../../about/flowdock.md#ground-rules): mise is the rising successor to nvm and asdf, and a common tool in platform engineering. It also manages other languages, should FlowDock need one later.
+- With the tie-breaker from the [ground rules](../../about/flowdock.md#ground-rules): mise is the rising successor to nvm and asdf, and a common tool in platform engineering. It also manages other languages, should flowdock™ need one later.
 
 ---
 

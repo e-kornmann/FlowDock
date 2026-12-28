@@ -75,7 +75,7 @@ Advantages:
 
 Reason not chosen:
 
-A build step and a `dist/` folder, in development and in Docker, for features FlowDock doesn't want anyway. What runs is not the file we wrote, and stack traces need source maps.
+A build step and a `dist/` folder, in development and in Docker, for features flowdock™ doesn't want anyway. What runs is not the file we wrote, and stack traces need source maps.
 
 ### A loader such as `tsx`
 

@@ -7,7 +7,7 @@
 
 ## Context
 
-The backend API ([ADR-005](ADR-005-separate-frontend-and-backend-services.md)) has to receive HTTP requests, route them to the right code, read and validate input, and send responses. Writing that on bare `node:http` means building routing and error handling ourselves, which is plumbing rather than the learning FlowDock is after.
+The backend API ([ADR-005](ADR-005-separate-frontend-and-backend-services.md)) has to receive HTTP requests, route them to the right code, read and validate input, and send responses. Writing that on bare `node:http` means building routing and error handling ourselves, which is plumbing rather than the learning flowdock™ is after.
 
 Business logic stays independent from frameworks ([principles.md](../principles.md)). It lives in the backend, in a folder without framework imports ([ADR-010](ADR-010-monorepo-with-pnpm-and-turborepo.md)), and is written as types and functions ([ADR-011](ADR-011-model-the-domain-with-types-and-functions.md)). The framework therefore lives at the edge: it turns HTTP into function calls and results back into HTTP.
 
@@ -39,7 +39,7 @@ Among the three that pass, the [ground rules](../../about/flowdock.md#ground-rul
 - It is small and explicit. A route is a function that takes a request and returns a response, and nothing is hidden behind configuration.
 - It is TypeScript first, and its typed client makes end-to-end types possible without hiding HTTP ([ADR-013](ADR-013-rest-api-with-hono-rpc-client.md)).
 - It is the fastest growing of the four. Its weekly npm downloads grew more than eightfold from November 2024 to November 2025, while Express, Fastify and NestJS each grew by about 40%.
-- It runs on Node, Bun, Deno and edge platforms. FlowDock needs only Node now, but later phases keep the option.
+- It runs on Node, Bun, Deno and edge platforms. flowdock™ needs only Node now, but later phases keep the option.
 
 ---
 
@@ -102,4 +102,4 @@ Advantages:
 
 Reason not chosen:
 
-Routing, body parsing and error handling would all be written by hand. That is plumbing, not a problem FlowDock has.
+Routing, body parsing and error handling would all be written by hand. That is plumbing, not a problem flowdock™ has.

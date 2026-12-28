@@ -1,6 +1,6 @@
-# FlowDock Domain Overview
+# flowdock™ Domain Overview
 
-This diagram shows the main business concepts within FlowDock.
+This diagram shows the main business concepts within flowdock™.
 
 ```mermaid
 flowchart TB

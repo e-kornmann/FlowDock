@@ -1,8 +1,8 @@
-# FlowDock Architecture Overview
+# flowdock™ Architecture Overview
 
 ## Purpose
 
-This document describes how FlowDock is structured. What FlowDock is as a business is described in [vision.md](../project/vision.md).
+This document describes how flowdock™ is structured. What flowdock™ is as a business is described in [vision.md](../project/vision.md).
 
 The system manages:
 
@@ -21,7 +21,7 @@ The goal is to create a platform where customer interactions, operational workfl
 
 ## High-level architecture
 
-FlowDock consists of multiple applications communicating with shared backend services.
+flowdock™ consists of multiple applications communicating with shared backend services.
 
 See [High Level Architecture](diagrams/01_high-level-architecture.md).
 

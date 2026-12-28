@@ -7,7 +7,7 @@
 
 ## Context
 
-FlowDock records participants on a reservation, but a reservation can contain multiple reservation lines, each referencing a different product.
+flowdock™ records participants on a reservation, but a reservation can contain multiple reservation lines, each referencing a different product.
 
 Some products have product-specific rules, such as minimum age restrictions:
 
@@ -20,7 +20,7 @@ Validating these rules requires knowing which participant is actually using whic
 
 ## Decision
 
-FlowDock will introduce a Participant Assignment concept.
+flowdock™ will introduce a Participant Assignment concept.
 
 A Participant Assignment represents a specific participant using a specific reservation line.
 

@@ -1,6 +1,6 @@
-# FlowDock Domain Model
+# flowdock™ Domain Model
 
-This document describes the main business concepts within FlowDock and their relationships. What each term means is defined in [domain-language.md](domain-language.md). The rules that apply to the concepts are in [business-rules.md](business-rules.md).
+This document describes the main business concepts within flowdock™ and their relationships. What each term means is defined in [domain-language.md](domain-language.md). The rules that apply to the concepts are in [business-rules.md](business-rules.md).
 
 The model focuses on business concepts rather than database implementation details.
 
@@ -100,7 +100,7 @@ Example, Reservation #1042 (Saturday 14:00–17:00, Loosdrechtse Plassen, custom
 | 2 × SUP with motor | Daan (9), Mila (7) |
 | 4 × Aperol | none |
 
-If Elton changes the SUP line to SUP without motor (minimum age 10), FlowDock can tell exactly who is affected: Daan and Mila. Without participant assignments, FlowDock would only know that the reservation includes a 7-year-old, not which product she uses.
+If Elton changes the SUP line to SUP without motor (minimum age 10), flowdock™ can tell exactly who is affected: Daan and Mila. Without participant assignments, flowdock™ would only know that the reservation includes a 7-year-old, not which product she uses.
 
 ---
 

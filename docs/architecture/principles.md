@@ -1,4 +1,4 @@
-# FlowDock Architecture Principles
+# flowdock™ Architecture Principles
 
 ## Model the domain before implementation
 

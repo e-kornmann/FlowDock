@@ -7,7 +7,7 @@
 
 ## Context
 
-FlowDock manages rental products and physical assets.
+flowdock™ manages rental products and physical assets.
 
 A product represents something a customer can reserve, for example:
 
@@ -17,7 +17,7 @@ A product represents something a customer can reserve, for example:
 * Drinks
 * Food packages
 
-An asset represents a specific physical item owned by FlowDock, for example:
+An asset represents a specific physical item owned by flowdock™, for example:
 
 * SUP board #015
 * Motor kit #005
@@ -111,7 +111,7 @@ Advantages:
 
 Reason not chosen:
 
-The concepts have different meanings. Products represent what FlowDock offers to customers, while assets represent individually tracked physical equipment.
+The concepts have different meanings. Products represent what flowdock™ offers to customers, while assets represent individually tracked physical equipment.
 
 ---
 

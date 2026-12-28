@@ -1,6 +1,6 @@
 ---
 name: new-adr
-description: Drafts a new Architecture Decision Record in docs/architecture/architecture-decisions/ using the FlowDock ADR format, after interviewing Elton about the decision. Use when a change needs an architectural or domain decision, or when Elton asks for an ADR. The ADR stays Proposed until Elton accepts it.
+description: Drafts a new Architecture Decision Record in docs/architecture/architecture-decisions/ using the flowdock™ ADR format, after interviewing Elton about the decision. Use when a change needs an architectural or domain decision, or when Elton asks for an ADR. The ADR stays Proposed until Elton accepts it.
 argument-hint: "[short title of the decision]"
 ---
 
@@ -14,7 +14,7 @@ The decision belongs to Elton. Your job is to make the trade-offs explicit, not 
 
 Before writing anything, make sure these are clear. Ask about what is not:
 
-1. **Why do we need this?** What problem in FlowDock forces the decision now?
+1. **Why do we need this?** What problem in flowdock™ forces the decision now?
 2. **What are the alternatives?** At least two, including "don't decide yet" when that is realistic.
 3. **Which one, and why?** Give your recommendation first, then the reasoning, then ask Elton to choose.
 4. **What does the choice cost?** Its downsides and what becomes harder later.

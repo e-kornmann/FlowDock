@@ -20,7 +20,7 @@ Two choices belong together here:
 
 ## Decision
 
-FlowDock is one repository, a monorepo. It holds every app, the shared packages, the documentation and the Claude setup.
+flowdock™ is one repository, a monorepo. It holds every app, the shared packages, the documentation and the Claude setup.
 
 - **pnpm workspaces** install dependencies and link the packages to each other.
 - **Turborepo** runs tasks across the workspaces in dependency order, and caches their results.
@@ -112,7 +112,7 @@ Advantages:
 
 Reason not chosen:
 
-Its strength is generators and plugins that write and wrap configuration. That hides what happens, which conflicts with learning how the tools underneath work. It is also much more than FlowDock needs.
+Its strength is generators and plugins that write and wrap configuration. That hides what happens, which conflicts with learning how the tools underneath work. It is also much more than flowdock™ needs.
 
 ### A shared domain package from the start
 
@@ -163,4 +163,4 @@ Advantages:
 
 Reason not chosen:
 
-The backend runs on Node. Installing with Bun and running with Node adds a variable without solving a problem FlowDock has.
+The backend runs on Node. Installing with Bun and running with Node adds a variable without solving a problem flowdock™ has.

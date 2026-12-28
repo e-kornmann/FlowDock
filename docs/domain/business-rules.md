@@ -1,6 +1,6 @@
-# FlowDock Business Rules
+# flowdock™ Business Rules
 
-This document describes the business rules of FlowDock.
+This document describes the business rules of flowdock™.
 
 Business rules represent decisions from the rental business domain and are independent from technical implementation.
 
@@ -38,9 +38,9 @@ Example: SUP board #015 can go out 10:00–13:00 and again 14:00–17:00 on the 
 
 A reservation does not require physical assets to be allocated immediately.
 
-Physical assets are allocated later by FlowDock operations.
+Physical assets are allocated later by flowdock™ operations.
 
-FlowDock may suggest suitable assets, while operations can review or change the allocation before the rental begins.
+flowdock™ may suggest suitable assets, while operations can review or change the allocation before the rental begins.
 
 A reservation line that requires physical equipment needs one [allocation](domain-language.md#allocation) for every asset its product requires: 2 × SUP with motor means four allocations, two SUP boards and two motor kits.
 
@@ -88,7 +88,7 @@ Participants are assigned to reservation lines at booking time, since the custom
 
 # Products
 
-FlowDock offers different products.
+flowdock™ offers different products.
 
 Examples:
 
@@ -190,7 +190,7 @@ Rentals may be cancelled during:
 
 Cancellation rules:
 
-- Reservation payments are refunded when FlowDock cancels due to unsafe conditions.
+- Reservation payments are refunded when flowdock™ cancels due to unsafe conditions.
 
 How a cancellation is recorded: [domain-model.md](domain-model.md#reservation).
 

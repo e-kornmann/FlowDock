@@ -1,8 +1,8 @@
-# FlowDock Vision
+# flowdock™ Vision
 
 ## Purpose
 
-FlowDock is a rental operations platform designed to simplify the management of shared rental equipment.
+flowdock™ is a rental operations platform designed to simplify the management of shared rental equipment.
 
 The platform connects:
 
@@ -17,13 +17,13 @@ The goal is to create a system where reservations, logistics and asset managemen
 
 ## Starting point
 
-FlowDock starts with one hub in Utrecht and four rental locations, among them Loosdrecht, all in the Netherlands.
+flowdock™ starts with one hub in Utrecht and four rental locations, among them Loosdrecht, all in the Netherlands.
 
 ---
 
 ## Future direction
 
-FlowDock should support:
+flowdock™ should support:
 
 - Multiple hubs
 - Multiple rental locations

@@ -1,6 +1,6 @@
 # Request Flow
 
-This diagram shows how a request moves through the FlowDock system.
+This diagram shows how a request moves through the flowdock™ system.
 
 ```mermaid
 sequenceDiagram

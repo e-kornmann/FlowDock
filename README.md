@@ -1,6 +1,6 @@
-# FlowDock
+# flowdock™
 
-FlowDock is a reservation and fleet management platform for rental operations, built as a learning project and run like a professional software product.
+flowdock™ is a reservation and fleet management platform for rental operations, built as a learning project and run like a professional software product.
 
 - **Why this project exists:** [docs/about/flowdock.md](docs/about/flowdock.md)
 - **Current status and next steps:** [docs/project/roadmap.md](docs/project/roadmap.md)
@@ -11,12 +11,12 @@ FlowDock is a reservation and fleet management platform for rental operations, b
 
 **About**
 
-- [Why FlowDock exists](docs/about/flowdock.md): learning goals, ground rules, Definition of Done
+- [Why flowdock™ exists](docs/about/flowdock.md): learning goals, ground rules, Definition of Done
 - [About me](docs/about/me.md)
 
 **Project**
 
-- [Vision](docs/project/vision.md): the business FlowDock simulates
+- [Vision](docs/project/vision.md): the business flowdock™ simulates
 - [Roadmap](docs/project/roadmap.md): phases and current goals
 - [Learning journal](docs/project/learning-journal.md)
 
@@ -28,7 +28,7 @@ FlowDock is a reservation and fleet management platform for rental operations, b
 
 **Design**
 
-- [Brand](docs/design/brand.md): logo, colours and typography
+- [Brand](docs/design/brand.md): name, logo, colours and typography
 
 **Architecture**
 

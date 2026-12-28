@@ -1,4 +1,4 @@
-# ADR-004 — Choose frontend architecture for FlowDock applications
+# ADR-004 — Choose frontend architecture for flowdock™ applications
 
 **Date:** 2026-07-28  
 **Status:** Accepted
@@ -7,7 +7,7 @@
 
 ## Context
 
-FlowDock consists of different user-facing applications with different requirements.
+flowdock™ consists of different user-facing applications with different requirements.
 
 The customer-facing reservation experience requires:
 
@@ -30,7 +30,7 @@ These applications have different priorities and should not necessarily use the 
 
 ## Decision
 
-The internal FlowDock operations platform will be built using React with Vite.
+The internal flowdock™ operations platform will be built using React with Vite.
 
 A future customer-facing reservation application may be built using Next.js to support SEO, server-side rendering and public content.
 
@@ -78,7 +78,7 @@ Advantages:
 
 Reason not chosen:
 
-The first version of FlowDock is an internal platform where SEO and server-rendered content provide limited value.
+The first version of flowdock™ is an internal platform where SEO and server-rendered content provide limited value.
 
 ### React + Next.js for everything
 

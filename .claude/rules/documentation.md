@@ -7,14 +7,14 @@ Every piece of information has exactly one home. Other places link to it and nev
 | One-line description, documentation index, AI usage disclosure | `README.md` |
 | Instructions for Claude | `CLAUDE.md`, `.claude/rules/`, `.claude/skills/` |
 | Who Elton is: background, direction, how he learns | `docs/about/me.md` |
-| Why FlowDock exists, learning goals, showcase, ground rules, Definition of Done | `docs/about/flowdock.md` |
-| The business FlowDock simulates: purpose, future direction | `docs/project/vision.md` |
+| Why flowdock™ exists, learning goals, showcase, ground rules, Definition of Done | `docs/about/flowdock.md` |
+| The business flowdock™ simulates: purpose, future direction | `docs/project/vision.md` |
 | Phases, goals for the coming weeks, this week's goal, open and parked questions | `docs/project/roadmap.md` |
 | What was learned and decided, by date | `docs/project/learning-journal.md` |
 | Meaning of domain terms | `docs/domain/domain-language.md` |
 | Domain concepts and their relationships | `docs/domain/domain-model.md` |
 | Business rules | `docs/domain/business-rules.md` |
-| Brand: colours, logo, typography | `docs/design/brand.md` |
+| Brand: name, colours, logo, typography | `docs/design/brand.md` |
 | How the system is structured | `docs/architecture/overview.md` |
 | Architecture principles | `docs/architecture/principles.md` |
 | Decisions and their reasoning | `docs/architecture/architecture-decisions/ADR-*.md` |

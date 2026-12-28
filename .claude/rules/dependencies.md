@@ -10,7 +10,7 @@ When one exists, tell Elton before starting the planned work:
 
 - what the new version is,
 - what its changelog lists as breaking changes,
-- what in FlowDock would have to change.
+- what in flowdock™ would have to change.
 
 Upgrade only after Elton agrees, as a commit of its own (`build(deps): upgrade drizzle-orm to 1.0.0`), with the type check and the tests passing. If an upgrade conflicts with an accepted ADR, propose a new ADR instead.
 

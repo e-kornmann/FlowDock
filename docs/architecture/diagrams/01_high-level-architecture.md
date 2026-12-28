@@ -17,7 +17,7 @@ Operations --> OperationsApp[React Operations App]
 Driver --> OperationsApp
 
 
-CustomerApp --> Backend[FlowDock Backend API]
+CustomerApp --> Backend[flowdock™ Backend API]
 
 OperationsApp --> Backend
 

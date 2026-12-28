@@ -1,4 +1,4 @@
-# FlowDock — Instructions for Claude
+# flowdock™ — Instructions for Claude
 
 This file holds instructions only. Facts about the project live in `docs/`. Where each kind of information belongs is in `.claude/rules/documentation.md`. Follow it strictly: every fact has one home.
 
@@ -31,6 +31,8 @@ Before creating new concepts, ask:
 
 Use the terms from docs/domain/domain-language.md exactly. Do not invent synonyms.
 
+Write the product name as described under Name in docs/design/brand.md.
+
 Avoid:
 
 - Generic names
@@ -62,7 +64,7 @@ Prioritize:
 When introducing a new technology or pattern, explain:
 
 1. What problem it solves.
-2. Why FlowDock might need it.
+2. Why flowdock™ might need it.
 3. What alternatives exist.
 4. What trade-offs are involved.
 

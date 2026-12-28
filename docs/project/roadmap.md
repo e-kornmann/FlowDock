@@ -1,6 +1,6 @@
 # Roadmap
 
-Each phase introduces new technology only when FlowDock needs it. Why the project exists and what I want to learn: [flowdock.md](../about/flowdock.md).
+Each phase introduces new technology only when flowdock™ needs it. Why the project exists and what I want to learn: [flowdock.md](../about/flowdock.md).
 
 **Current phase:** 1, Foundation
 
@@ -53,7 +53,7 @@ Pace assumption: a few sessions per week alongside a full-time job. Adjust the d
 | --- | --- | --- | --- |
 | 1 | 9–15 Nov | **Close Phase 0.** The docs are restructured and consistent, open domain questions are decided or explicitly deferred, and an implementation-readiness review has passed. | Done |
 | 2 | 30 Nov–6 Dec | **Foundation decisions.** ADRs for repository structure (monorepo or not, package manager), backend framework and data access, including how times are stored. | Done, 30 Nov |
-| 3 | 7–13 Dec | **Docker basics through FlowDock.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. | Planned |
+| 3 | 7–13 Dec | **Docker basics through flowdock™.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. | Planned |
 | 4 | 14–20 Dec | **Scaffold.** Backend API with a health endpoint, Vite operations app, shared TypeScript and lint setup. The remaining path-scoped Claude rules, for backend, frontend and database code. Two decisions come first: the test framework (Vitest, Jest or `node:test`), because weeks 5 and 6 need tests, and lint and format (ESLint with Prettier, or Biome), so the code is consistent from the first file. | Planned |
 | 5 | 21–27 Dec | **First Phase 2 slice.** Products, plus Rental Locations as reference data: schema, migration, read endpoint, tests. | Planned |
 | 6 | 28 Dec–3 Jan | **First business rule in code.** Create a reservation with reservation lines and enforce the rental duration rule in framework-independent domain logic with unit tests. Retrospective, then update this roadmap. | Planned |
@@ -137,7 +137,7 @@ An item comes back only when its trigger happens, never just because it is on th
 | Domain layers | Customer, operational and financial layers as architectural boundaries. | Exploratory, see [04_domain-layers.md](../architecture/diagrams/04_domain-layers.md) | Implementation shows where the real boundaries are |
 | Shared domain package | Should business rules move from the backend into a shared package, so a frontend can use the same rule? | Backend for now, see [ADR-010](../architecture/architecture-decisions/ADR-010-monorepo-with-pnpm-and-turborepo.md) | A frontend needs the same rule for instant feedback |
 | Independent API contract | Should the API get a contract that doesn't depend on the backend code, as OpenAPI or a `packages/api-contract`? | Not needed: TypeScript apps get their types from the routes, see [ADR-013](../architecture/architecture-decisions/ADR-013-rest-api-with-hono-rpc-client.md) | A client outside TypeScript, or the customer app needs a contract of its own |
-| Workflow automation (n8n) | Should FlowDock use n8n for automations around the backend, such as confirmation emails, driver notifications, weather alerts or AI agent workflows? It may only call the backend API and react to its events, never hold business rules. | New | FlowDock needs to react to events with messages or integrations with external tools, at the latest in Phase 7 |
+| Workflow automation (n8n) | Should flowdock™ use n8n for automations around the backend, such as confirmation emails, driver notifications, weather alerts or AI agent workflows? It may only call the backend API and react to its events, never hold business rules. | New | flowdock™ needs to react to events with messages or integrations with external tools, at the latest in Phase 7 |
 | Automated dependency updates | Should a bot such as Renovate or Dependabot open a pull request for every new dependency version, instead of checking by hand? | Checked by hand, see `.claude/rules/dependencies.md` | CI runs on every pull request (Phase 4) |
 | Content management | Should the customer app get a headless CMS such as Sanity for editorial content: rental location pages, photos, FAQ? It may only hold editorial content, linked by ID, never a copy of domain data such as products, prices or availability. | New | The customer app design (design track, Phase 2–3) shows which content non-developers need to edit |
 | Status colours | Which colours show an error, a warning and success? The brand palette has no warm colour, so these need to be chosen separately. | New | The first operations app screen shows an error or a status, or the design system starts (Phase 3) |

@@ -1,10 +1,10 @@
-# Why FlowDock Exists
+# Why flowdock™ Exists
 
-FlowDock is the case, not the goal.
+flowdock™ is the case, not the goal.
 
-The real project is **learning how to build professional software with AI as a teammate**. FlowDock gives that learning a realistic business to work on: a rental company with reservations, logistics, fleet and money, complex enough that every new technology has a real reason to be there.
+The real project is **learning how to build professional software with AI as a teammate**. flowdock™ gives that learning a realistic business to work on: a rental company with reservations, logistics, fleet and money, complex enough that every new technology has a real reason to be there.
 
-The business itself is described in [vision.md](../project/vision.md). The decision to run FlowDock like a professional product is recorded in [ADR-001](../architecture/architecture-decisions/ADR-001-project-vision.md). Who is behind it: [me.md](me.md).
+The business itself is described in [vision.md](../project/vision.md). The decision to run flowdock™ like a professional product is recorded in [ADR-001](../architecture/architecture-decisions/ADR-001-project-vision.md). Who is behind it: [me.md](me.md).
 
 ---
 
@@ -28,7 +28,7 @@ The business itself is described in [vision.md](../project/vision.md). The decis
 
 - Context engineering: giving Claude the context it needs through `CLAUDE.md`, rules, skills and agents
 - Claude as a teammate in specialised roles (architect, reviewer, platform engineer) instead of a code generator
-- Later: AI as a feature inside FlowDock itself
+- Later: AI as a feature inside flowdock™ itself
 
 When each of these comes in is in the [roadmap](../project/roadmap.md).
 
@@ -43,7 +43,7 @@ I started as a graphic designer ([me.md](me.md)). The customer app is where that
 ## Ground rules
 
 1. **We build a company, not a tutorial.** Not "today we build a login", but "who actually needs an account?" The business question comes first, the feature follows.
-2. **Every new technology must solve a problem FlowDock has.** Docker comes in when starting the project by hand becomes a problem, not because Docker is popular. When several options solve the problem, the tie-breaker is what I learn from it and what the job market asks for. The ADR says so openly.
+2. **Every new technology must solve a problem flowdock™ has.** Docker comes in when starting the project by hand becomes a problem, not because Docker is popular. When several options solve the problem, the tie-breaker is what I learn from it and what the job market asks for. The ADR says so openly.
 3. **Design for learning, not for millions of users.** Start as small as the [business starts](../project/vision.md#starting-point). Design so growth is possible, build only what is needed now.
 4. **Claude grows with the project.** After each phase we improve the AI workflow too, not only the application.
 5. **I make the decisions.** Claude advises, reviews and implements. Architecture, domain and quality choices are mine.

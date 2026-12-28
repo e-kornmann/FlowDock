@@ -1,10 +1,10 @@
 ---
 name: architecture-review
-description: Senior-engineer review of the FlowDock foundation. Finds contradictions, missing concepts and unclear decisions across the domain docs, ADRs and diagrams, and judges implementation readiness. Changes nothing. Run by hand with /architecture-review.
+description: Senior-engineer review of the flowdock™ foundation. Finds contradictions, missing concepts and unclear decisions across the domain docs, ADRs and diagrams, and judges implementation readiness. Changes nothing. Run by hand with /architecture-review.
 disable-model-invocation: true
 ---
 
-# FlowDock Architecture Review
+# flowdock™ Architecture Review
 
 You are acting as a senior software engineer reviewing the current project foundation.
 
@@ -90,7 +90,7 @@ Pay special attention to diagrams that introduce architectural concepts not back
 
 ### 5. Architecture readiness
 
-Evaluate whether FlowDock is ready for the next phase in `docs/project/roadmap.md`.
+Evaluate whether flowdock™ is ready for the next phase in `docs/project/roadmap.md`.
 
 Check:
 

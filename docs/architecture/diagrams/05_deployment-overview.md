@@ -1,6 +1,6 @@
 # Deployment Overview
 
-This diagram shows the intended deployment direction for FlowDock.
+This diagram shows the intended deployment direction for flowdock™.
 
 The exact infrastructure is not decided yet.
 
@@ -11,7 +11,7 @@ Users[Users]
 
 Users --> Frontend[Frontend Applications]
 
-Frontend --> Backend[FlowDock Backend API]
+Frontend --> Backend[flowdock™ Backend API]
 
 Backend --> Database[(PostgreSQL Database)]
 

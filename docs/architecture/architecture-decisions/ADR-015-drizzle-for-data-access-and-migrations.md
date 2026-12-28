@@ -29,7 +29,7 @@ The backend uses Drizzle ORM, with node-postgres (`pg`) as the driver.
 - **Migrations are SQL files**, generated with `drizzle-kit generate`, then read, reviewed and committed. `drizzle-kit push`, which changes the database without a file, is not used.
 - **The domain keeps its own types.** Drizzle's row types stay in the data-access layer, and mapping functions turn rows into domain types and back.
 - **Queries** use Drizzle's SQL-like API. When the builder makes a query harder to read than SQL, raw SQL through Drizzle's `sql` template is fine.
-- **Version 1.0:** FlowDock starts on Drizzle 1.0. That means the stable release if it is out by then, and otherwise the latest release candidate, pinned exactly (see `.claude/rules/dependencies.md`).
+- **Version 1.0:** flowdock™ starts on Drizzle 1.0. That means the stable release if it is out by then, and otherwise the latest release candidate, pinned exactly (see `.claude/rules/dependencies.md`).
 
 ---
 

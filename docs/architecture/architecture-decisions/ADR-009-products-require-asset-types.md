@@ -11,9 +11,9 @@
 
 Until now, every product implicitly matched one kind of asset: an Electric Catamaran is fulfilled by a catamaran, a SUP with motor by a SUP with a motor on it.
 
-FlowDock has decided to keep its stock flexible at the lowest cost. It buys SUP boards and separate electric motor kits that click into the fin box under a board. Any board can go out with or without a motor.
+flowdock™ has decided to keep its stock flexible at the lowest cost. It buys SUP boards and separate electric motor kits that click into the fin box under a board. Any board can go out with or without a motor.
 
-The same applies to the Electric Catamaran. An assembled catamaran is too large to transport in numbers from the hub to a rental location. FlowDock transports it as parts: two SUP boards, two motor kits and a catamaran kit (frame, crate and mounting material). A driver assembles the catamaran at the rental location.
+The same applies to the Electric Catamaran. An assembled catamaran is too large to transport in numbers from the hub to a rental location. flowdock™ transports it as parts: two SUP boards, two motor kits and a catamaran kit (frame, crate and mounting material). A driver assembles the catamaran at the rental location.
 
 The domain model cannot express this. A SUP with motor is now two physical things: one board and one motor kit. A catamaran is five. These parts are expensive and can break, so they need to be tracked as assets.
 
@@ -23,7 +23,7 @@ Product availability also depends on this: a product is only available when enou
 
 ## Decision
 
-FlowDock will introduce the concept **Asset Type**.
+flowdock™ will introduce the concept **Asset Type**.
 
 Every asset is of exactly one asset type. A product requires one or more asset types, each with a number per unit of the product.
 
@@ -50,7 +50,7 @@ A product is available only when every asset type it requires has enough free as
 
 The model now matches how operations thinks about stock: "we have 12 boards and 6 motor kits", not "we have 6 SUPs with motor".
 
-Tracking motor kits as assets keeps availability correct. Without it, FlowDock could accept more reservations for SUP with motor than there are motor kits.
+Tracking motor kits as assets keeps availability correct. Without it, flowdock™ could accept more reservations for SUP with motor than there are motor kits.
 
 A broken motor is fixed by swapping the motor kit only. The board, and the reservation, stay the same.
 
@@ -77,7 +77,7 @@ This extends ADR-006 instead of reversing it. Products and assets stay separate 
 * Availability must be checked per required asset type, not per product.
 * SUPs and catamarans compete for the same boards and motor kits: every catamaran means two fewer SUPs.
 * A driver has to assemble every catamaran at the rental location, which costs time during the setup.
-* Purchasing is constrained: a board with a different fin box would force FlowDock to model compatibility between assets.
+* Purchasing is constrained: a board with a different fin box would force flowdock™ to model compatibility between assets.
 
 ---
 
@@ -91,7 +91,7 @@ Advantages:
 
 Reason not chosen:
 
-FlowDock would not know how many motor kits are free, so SUP with motor could be overbooked. A broken motor could not be recorded against a specific asset.
+flowdock™ would not know how many motor kits are free, so SUP with motor could be overbooked. A broken motor could not be recorded against a specific asset.
 
 ---
 
@@ -103,7 +103,7 @@ Advantages:
 
 Reason not chosen:
 
-It contradicts the business choice. FlowDock would need more boards for the same number of rentals, at higher cost and with less flexibility.
+It contradicts the business choice. flowdock™ would need more boards for the same number of rentals, at higher cost and with less flexibility.
 
 ---
 
@@ -116,7 +116,7 @@ Advantages:
 
 Reason not chosen:
 
-Assembled catamarans are too large to transport in numbers, so FlowDock could offer only a few per rental location.
+Assembled catamarans are too large to transport in numbers, so flowdock™ could offer only a few per rental location.
 
 ---
 

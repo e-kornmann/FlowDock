@@ -7,7 +7,7 @@
 
 ## Context
 
-All times in FlowDock are local time at the hub ([business-rules.md](../../domain/business-rules.md#booking-and-allocation-deadlines)). Rules such as the booking cutoff ("12:00, two days before the rental date") and the allocation deadline are defined in that local time. They must stay correct when summer time starts or ends.
+All times in flowdock™ are local time at the hub ([business-rules.md](../../domain/business-rules.md#booking-and-allocation-deadlines)). Rules such as the booking cutoff ("12:00, two days before the rental date") and the allocation deadline are defined in that local time. They must stay correct when summer time starts or ends.
 
 The availability check compares rental periods that may overlap, so durations and overlaps must be easy to calculate.
 

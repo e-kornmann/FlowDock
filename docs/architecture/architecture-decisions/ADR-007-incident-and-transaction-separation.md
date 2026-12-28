@@ -7,7 +7,7 @@
 
 ## Context
 
-FlowDock needs to handle operational events that happen during rentals.
+flowdock™ needs to handle operational events that happen during rentals.
 
 Examples:
 
@@ -37,7 +37,7 @@ These should not be stored as the same concept.
 
 ## Decision
 
-FlowDock will separate operational incidents from financial transactions.
+flowdock™ will separate operational incidents from financial transactions.
 
 An Incident represents something that happened during operations.
 

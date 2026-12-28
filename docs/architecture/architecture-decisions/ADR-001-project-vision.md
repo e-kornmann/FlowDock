@@ -1,4 +1,4 @@
-# ADR-001 — FlowDock simulates a professional software project
+# ADR-001 — flowdock™ simulates a professional software project
 
 **Date:** 2026-07-28
 **Status:** Accepted
@@ -7,7 +7,7 @@
 
 ## Context
 
-The goal of FlowDock is not only to build a reservation platform, but also to learn modern software engineering practices.
+The goal of flowdock™ is not only to build a reservation platform, but also to learn modern software engineering practices.
 
 Without a clear development process, the project could easily become a collection of features without architectural consistency or documented decisions.
 
@@ -17,7 +17,7 @@ A structured approach is required to make technical decisions explicit, improve 
 
 ## Decision
 
-FlowDock will be developed as if it were a real software product maintained by a professional engineering team.
+flowdock™ will be developed as if it were a real software product maintained by a professional engineering team.
 
 This means the project will include:
 
