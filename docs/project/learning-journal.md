@@ -458,3 +458,44 @@ Navy text on Aperol passed AA, but it was unpleasant to look at. The contrast ra
 - Screen colours don't have to match the Pantone swatch exactly.
 - The name is always written flowdock™, in lowercase.
 - Headings use Chakra Petch, 400 when large and 500 when smaller. All other text uses Onest 400 and 500. Heavier text looked too loud. SFT Sushka and Factor A were tried, but they need a paid license for a public repository or website.
+
+---
+---
+
+
+> 2026-12-28 (Docker)
+
+
+## Learned
+
+### The four basics of Docker
+
+- **Image:** a recipe to build containers.
+- **Container:** a running copy made from the image. It runs the program, but my data isn't in it.
+- **Volume:** data that is stored next to my container. If the container gets deleted or I restart my computer, the volume stays.
+- **Network:** lets containers find each other by name. My Mac isn't on it, so it uses `localhost:5432`.
+
+### Docker as making soup
+
+| Docker | Soup |
+| --- | --- |
+| Image | the recipe |
+| Container | the pan on the stove, cooking from that recipe |
+| Volume | the fridge next to it, where the ingredients (my tables) are kept |
+| Network | the kitchen door, which decides who can come in and ask for something |
+| `compose.yaml` | the note that says which recipe, which fridge and which door to use |
+| The computer Docker runs on | the stove: my Mac now, a rented server (for example at AWS) later |
+
+`docker compose down` throws away the pan, and the fridge stays full. `docker compose down -v` throws away the fridge too.
+
+### mise and containers solve different problems
+
+mise gives my Mac the right version of Node. A container packs up the finished app with everything it needs, so it runs the same way on a server. While I build, the backend runs on my Mac and only PostgreSQL runs in Docker.
+
+
+---
+
+## Decisions Made
+
+- Docker runs on my Mac through Docker Desktop. It is the standard setup and shows containers and volumes in a window. The current OrbStack needs a newer macOS than mine.
+- Local development uses PostgreSQL 19, the newest stable version. There is no existing data to migrate, so there is no reason to start on an older one.

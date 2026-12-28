@@ -55,7 +55,7 @@ Weeks 3 to 6 moved back three weeks on 28 December: nothing was built between 7 
 | --- | --- | --- | --- |
 | 1 | 9–15 Nov | **Close Phase 0.** The docs are restructured and consistent, open domain questions are decided or explicitly deferred, and an implementation-readiness review has passed. | Done |
 | 2 | 30 Nov–6 Dec | **Foundation decisions.** ADRs for repository structure (monorepo or not, package manager), backend framework and data access, including how times are stored. | Done, 30 Nov |
-| 3 | 28 Dec–3 Jan | **Docker basics through flowdock™.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. | Current |
+| 3 | 28 Dec–3 Jan | **Docker basics through flowdock™.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. | Done, 28 Dec |
 | 4 | 4–10 Jan | **Scaffold.** Backend API with a health endpoint, Vite operations app, shared TypeScript and lint setup. The remaining path-scoped Claude rules, for backend, frontend and database code. Two decisions come first: the test framework (Vitest, Jest or `node:test`), because weeks 5 and 6 need tests, and lint and format (ESLint with Prettier, or Biome), so the code is consistent from the first file. | Planned |
 | 5 | 11–17 Jan | **First Phase 2 slice.** Products, plus Rental Locations as reference data: schema, migration, read endpoint, tests. | Planned |
 | 6 | 18–24 Jan | **First business rule in code.** Create a reservation with reservation lines and enforce the rental duration rule in framework-independent domain logic with unit tests. Retrospective, then update this roadmap. | Planned |
@@ -73,16 +73,15 @@ Weeks 3 to 6 moved back three weeks on 28 December: nothing was built between 7 
 3. Write a Compose file for PostgreSQL. The password goes in a git-ignored `.env`, with a committed `.env.example` next to it.
 4. Stop, remove and restart the container, and check what happens to the data with and without a volume.
 
-### To decide
+### Decided
 
-- **How Docker runs on the Mac:** Docker Desktop, OrbStack or Colima.
-- **PostgreSQL version:** which major version to pin.
+How Docker runs on the Mac and which PostgreSQL version to use: see the [learning journal](learning-journal.md).
 
 **Done when:**
 
-- [ ] PostgreSQL starts with one command
-- [ ] The data survives a restart
-- [ ] I can explain images, containers, volumes and networks in my own words, in the [learning journal](learning-journal.md)
+- [x] PostgreSQL starts with one command
+- [x] The data survives a restart
+- [x] I can explain images, containers, volumes and networks in my own words, in the [learning journal](learning-journal.md)
 
 ---
 

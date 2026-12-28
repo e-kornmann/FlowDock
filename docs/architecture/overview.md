@@ -103,6 +103,8 @@ Technology:
 - Drizzle for data access, with migrations as SQL files: [ADR-015](architecture-decisions/ADR-015-drizzle-for-data-access-and-migrations.md)
 - Moments stored in UTC, calculated in hub time: [ADR-016](architecture-decisions/ADR-016-store-moments-in-utc-calculate-in-hub-time.md)
 
+For local development, PostgreSQL runs in Docker Compose. The setup is in [compose.yaml](../../compose.yaml).
+
 Responsible for:
 
 - Relational domain data
