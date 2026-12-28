@@ -49,67 +49,40 @@ The customer app is my [showcase](../about/flowdock.md#showcase). Its design sta
 
 Pace assumption: a few sessions per week alongside a full-time job. Adjust the dates to reality, not the other way around.
 
+Weeks 3 to 6 moved back three weeks on 28 December: nothing was built between 7 and 27 December. The brand basics from week 2 were finished on 28 December.
+
 | Week | Dates | Goal | Status |
 | --- | --- | --- | --- |
 | 1 | 9–15 Nov | **Close Phase 0.** The docs are restructured and consistent, open domain questions are decided or explicitly deferred, and an implementation-readiness review has passed. | Done |
 | 2 | 30 Nov–6 Dec | **Foundation decisions.** ADRs for repository structure (monorepo or not, package manager), backend framework and data access, including how times are stored. | Done, 30 Nov |
-| 3 | 7–13 Dec | **Docker basics through flowdock™.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. | Planned |
-| 4 | 14–20 Dec | **Scaffold.** Backend API with a health endpoint, Vite operations app, shared TypeScript and lint setup. The remaining path-scoped Claude rules, for backend, frontend and database code. Two decisions come first: the test framework (Vitest, Jest or `node:test`), because weeks 5 and 6 need tests, and lint and format (ESLint with Prettier, or Biome), so the code is consistent from the first file. | Planned |
-| 5 | 21–27 Dec | **First Phase 2 slice.** Products, plus Rental Locations as reference data: schema, migration, read endpoint, tests. | Planned |
-| 6 | 28 Dec–3 Jan | **First business rule in code.** Create a reservation with reservation lines and enforce the rental duration rule in framework-independent domain logic with unit tests. Retrospective, then update this roadmap. | Planned |
+| 3 | 28 Dec–3 Jan | **Docker basics through flowdock™.** PostgreSQL running in Docker Compose for local development. Learn images, containers, volumes and networks. | Current |
+| 4 | 4–10 Jan | **Scaffold.** Backend API with a health endpoint, Vite operations app, shared TypeScript and lint setup. The remaining path-scoped Claude rules, for backend, frontend and database code. Two decisions come first: the test framework (Vitest, Jest or `node:test`), because weeks 5 and 6 need tests, and lint and format (ESLint with Prettier, or Biome), so the code is consistent from the first file. | Planned |
+| 5 | 11–17 Jan | **First Phase 2 slice.** Products, plus Rental Locations as reference data: schema, migration, read endpoint, tests. | Planned |
+| 6 | 18–24 Jan | **First business rule in code.** Create a reservation with reservation lines and enforce the rental duration rule in framework-independent domain logic with unit tests. Retrospective, then update this roadmap. | Planned |
 
 ---
 
-## This week: 30 November–6 December
+## This week: 28 December–3 January
 
-**Goal:** the Foundation decisions are recorded as ADRs, so week 3 and 4 can build without stopping to choose.
+**Goal:** PostgreSQL runs in Docker Compose for local development, and I understand what Docker does for me.
 
-These are the decisions to make, with the alternatives and their costs. Each one becomes an ADR through `/new-adr`. Once a decision is made, its options move into the ADR and only a link stays here.
+### Steps
 
-### 1 and 2. Repository structure and package manager
+1. Install Docker on the Mac and run a first container.
+2. Learn the four basics on the PostgreSQL container: images, containers, volumes and networks.
+3. Write a Compose file for PostgreSQL. The password goes in a git-ignored `.env`, with a committed `.env.example` next to it.
+4. Stop, remove and restart the container, and check what happens to the data with and without a volume.
 
-**Decided:** a monorepo with pnpm workspaces and Turborepo, see [ADR-010](../architecture/architecture-decisions/ADR-010-monorepo-with-pnpm-and-turborepo.md).
+### To decide
 
-### 3. Backend framework
-
-**Decided:** Hono, see [ADR-012](../architecture/architecture-decisions/ADR-012-hono-as-backend-framework.md).
-
-### 4. API style
-
-**Decided:** REST with JSON and the Hono RPC client, see [ADR-013](../architecture/architecture-decisions/ADR-013-rest-api-with-hono-rpc-client.md).
-
-### 5. Data access and migrations
-
-**Decided:** Drizzle, with migrations as SQL files, see [ADR-015](../architecture/architecture-decisions/ADR-015-drizzle-for-data-access-and-migrations.md).
-
-### 6. How times are stored
-
-**Decided:** moments in UTC as `timestamptz`, calculated in hub time with `Temporal`, see [ADR-016](../architecture/architecture-decisions/ADR-016-store-moments-in-utc-calculate-in-hub-time.md).
-
-### 7. How the backend runs TypeScript
-
-**Decided:** Node type stripping, see [ADR-014](../architecture/architecture-decisions/ADR-014-node-type-stripping.md).
-
-### Added along the way
-
-- How domain code is written: types and functions, see [ADR-011](../architecture/architecture-decisions/ADR-011-model-the-domain-with-types-and-functions.md).
-- How tool versions are pinned: mise, see [ADR-017](../architecture/architecture-decisions/ADR-017-pin-tool-versions-with-mise.md).
-
-All Foundation decisions are made.
-
-### Brand basics
-
-With the decisions done on 30 November, the rest of the week goes to the [design track](#design-track) for Phase 1: logo, colours and typography. The operations app will use them too.
-
-Brand results live in [brand.md](../design/brand.md).
+- **How Docker runs on the Mac:** Docker Desktop, OrbStack or Colima.
+- **PostgreSQL version:** which major version to pin.
 
 **Done when:**
 
-- [x] All Foundation decisions are accepted ADRs
-- [x] Node and pnpm run in the pinned versions locally
-- [x] Logo
-- [x] Colour palette
-- [x] Typography
+- [ ] PostgreSQL starts with one command
+- [ ] The data survives a restart
+- [ ] I can explain images, containers, volumes and networks in my own words, in the [learning journal](learning-journal.md)
 
 ---
 
