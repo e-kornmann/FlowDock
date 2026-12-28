@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One version for packages that several apps use. An app refers to it with "catalog:".
+catalog:
+  hono: ^5.0.6
+  typescript: ~6.0.3
+  vitest: ^5.1.2

@@ -11,6 +11,7 @@ Every piece of information has exactly one home. Other places link to it and nev
 | The business flowdock™ simulates: purpose, future direction | `docs/project/vision.md` |
 | Phases, goals for the coming weeks, this week's goal, open and parked questions | `docs/project/roadmap.md` |
 | What was learned and decided, by date | `docs/project/learning-journal.md` |
+| How to run the project: requirements, commands, addresses | `docs/project/development.md` |
 | Meaning of domain terms | `docs/domain/domain-language.md` |
 | Domain concepts and their relationships | `docs/domain/domain-model.md` |
 | Business rules | `docs/domain/business-rules.md` |

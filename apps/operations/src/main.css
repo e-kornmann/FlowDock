@@ -1,0 +1,13 @@
+/* Colours: see docs/design/brand.md */
+:root {
+  --mist: #f7f7fd;
+  --navy: #211f4d;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  background: var(--mist);
+  color: var(--navy);
+  font-family: system-ui, sans-serif;
+}

@@ -19,6 +19,7 @@ flowdock™ is a reservation and fleet management platform for rental operations
 - [Vision](docs/project/vision.md): the business flowdock™ simulates
 - [Roadmap](docs/project/roadmap.md): phases and current goals
 - [Learning journal](docs/project/learning-journal.md)
+- [Development](docs/project/development.md): how to run the project
 
 **Domain**
 
