@@ -429,3 +429,30 @@ Aperol orange is too light for small text on white (3.3:1). The first dark green
 - This drops the earlier idea of standing out by avoiding blue.
 - Aperol stays, only for the main action in the apps.
 - The apps use Chakra Petch.
+
+---
+---
+
+
+> 2026-12-28 (later)
+
+
+## Learned
+
+### Harmony comes from a shared hue
+
+The colours clashed because their undertones differed: `#455CC7` was bluer than the navy, and Mist still had the green tint of Plas. Comparing hues in OKLCH, a colour space built around how people see colour, made that visible.
+
+### Contrast that passes can still look harsh
+
+Navy text on Aperol passed AA, but it was unpleasant to look at. The contrast ratio measures lightness only, not how two strong colours work together. It is a minimum, not proof that a combination looks good.
+
+
+---
+
+## Decisions Made
+
+- Aperol is no longer a brand colour. The main action is a filled Cobalt button.
+- The apps are light mode only, with Mist dominant, Navy second and Cobalt for actions.
+- Navy is now `#211F4D`, Cobalt `#5C5CF5` and Mist `#F7F7FD`, a light look inspired by [Fontsource](https://fontsource.org/) ([brand.md](../design/brand.md)). This replaces the values from earlier today.
+- Screen colours don't have to match the Pantone swatch exactly.
