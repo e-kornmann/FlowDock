@@ -405,3 +405,26 @@ Aperol orange is too light for small text on white (3.3:1). The first dark green
 
 - The brand palette is Plas: Gracht, Lake, Aperol and Mist ([brand.md](../design/brand.md)).
 - The language of the customer app is parked. The slogan follows from it.
+
+---
+---
+
+
+> 2026-12-28
+
+
+## Learned
+
+### A brighter blue can be a worse web colour
+
+`#6666FF` looks livelier than `#455CC7`, but white text on it reaches only 4.3:1, just under the 4.5:1 that AA asks for. `#455CC7` reaches 5.8:1, so it works for links and button labels.
+
+
+---
+
+## Decisions Made
+
+- The logo is done, and the palette now follows it: Navy and Cobalt replace Gracht and Lake ([brand.md](../design/brand.md)).
+- Cobalt is `#455CC7` on the web, not `#6666FF`. Vehicle wraps do sit close to `#6666FF`, and print uses Pantone 2726 C.
+- This drops the earlier idea of standing out by avoiding blue.
+- Aperol stays, only for the main action in the apps.

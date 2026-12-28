@@ -28,7 +28,7 @@ FlowDock is a reservation and fleet management platform for rental operations, b
 
 **Design**
 
-- [Brand](docs/design/brand.md): colours
+- [Brand](docs/design/brand.md): logo and colours
 
 **Architecture**
 

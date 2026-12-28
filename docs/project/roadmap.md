@@ -107,7 +107,7 @@ Brand results live in [brand.md](../design/brand.md).
 
 - [x] All Foundation decisions are accepted ADRs
 - [x] Node and pnpm run in the pinned versions locally
-- [ ] Logo
+- [x] Logo
 - [x] Colour palette
 - [ ] Typography
 
