@@ -32,7 +32,7 @@ A helper type must stay readable. If a reader has to take the type apart to unde
 A fixed set of values is an `as const` array, and its type is derived from it:
 
 ```ts
-export const BATTERIES = ["12v", "15v"] as const;
+export const BATTERIES = ['12v', '15v'] as const;
 export type Battery = (typeof BATTERIES)[number];
 ```
 
@@ -40,8 +40,8 @@ When each value needs a label or other data, use an object that `satisfies` a `R
 
 ```ts
 const BATTERY_LABELS = {
-  "12v": "12 volt",
-  "15v": "15 volt",
+  '12v': '12 volt',
+  '15v': '15 volt',
 } as const satisfies Record<Battery, string>;
 ```
 

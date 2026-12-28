@@ -1,0 +1,9 @@
+# Text files always use LF line endings, on every computer and in every container.
+* text=auto eol=lf
+
+# Binary files: never convert line endings, never show a text diff.
+# SVG files are text (XML), so they are not listed.
+*.jpg   binary
+*.png   binary
+*.webp  binary
+*.woff2 binary
