@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowDock brand preview</title>
+<link rel="icon" href="favicon_pos.svg">
+<link rel="stylesheet" href="fonts/chakra-petch/chakra-petch.css">
+<style>
+:root { --navy: #1b1936; --cobalt: #455cc7; --aperol: #f25c2a; --mist: #edf2f2; --orange-text: #c2410c; --wrap: #6666ff; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; color: var(--navy); background: #fff; font: 400 17px/1.55 "Chakra Petch", system-ui, sans-serif; }
+header, section { padding: 48px max(5vw, 16px); }
+header { background: var(--navy); color: #fff; display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 40px; align-items: center; }
+header a { color: #fff; }
+section:nth-of-type(even) { background: var(--mist); }
+h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; margin: 0 0 16px; }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 24px; }
+p { margin: 0 0 12px; max-width: 62ch; }
+img { display: block; width: 100%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.swatch { min-height: 220px; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; }
+.swatch b { font-size: 22px; }
+.tile { padding: 24px; display: grid; align-content: center; justify-items: start; gap: 16px; min-height: 180px; }
+.navy { background: var(--navy); color: #fff; }
+.cobalt { background: var(--cobalt); color: #fff; }
+.aperol { background: var(--aperol); color: var(--navy); }
+.mist { background: var(--mist); }
+.white { background: #fff; border: 1px solid #cfd3e4; }
+.wrap { background: var(--wrap); font-size: 19px; font-weight: 700; }
+.tile a { color: var(--cobalt); }
+.navy a { color: #fff; }
+button { font: 600 17px "Chakra Petch", system-ui, sans-serif; min-height: 48px; padding: 0 22px; border: 0; border-radius: 6px; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.navy button:focus-visible { outline-color: #fff; }
+.weights p { font-size: clamp(24px, 4vw, 38px); line-height: 1.25; max-width: none; }
+.weights small { font-size: 15px; font-weight: 400; }
+@media (max-width: 720px) { header { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>FlowDock brand preview</h1>
+    <p>A visual check of the colours, logo and type. The rules are in <a href="brand.md">brand.md</a>.</p>
+  </div>
+  <img src="favicon_neg.svg" alt="FlowDock mark in white">
+</header>
+
+<section>
+  <h2>Colours</h2>
+  <div class="grid">
+    <div class="swatch navy"><b>Navy</b>#1B1936</div>
+    <div class="swatch cobalt"><b>Cobalt</b>#455CC7</div>
+    <div class="swatch aperol"><b>Aperol</b>#F25C2A</div>
+    <div class="swatch mist"><b>Mist</b>#EDF2F2</div>
+  </div>
+</section>
+
+<section>
+  <h2>Cobalt on screen and on the truck</h2>
+  <div class="grid">
+    <div class="swatch cobalt"><b>Web and apps</b>#455CC7</div>
+    <div class="swatch wrap"><b>Vehicle wraps</b>Close to #6666FF</div>
+  </div>
+</section>
+
+<section>
+  <h2>Buttons, links and text</h2>
+  <div class="grid">
+    <div class="tile white"><button class="aperol" type="button">Book now</button><button class="cobalt" type="button">View products</button><a href="#type">Link on white</a></div>
+    <div class="tile mist"><button class="aperol" type="button">Book now</button><button class="cobalt" type="button">View products</button><a href="#type">Link on Mist</a></div>
+    <div class="tile navy"><button class="aperol" type="button">Book now</button><a href="#type">Link on Navy</a></div>
+    <div class="tile white"><span style="color:var(--orange-text)">Small orange text uses #C2410C</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Logo</h2>
+  <div class="grid">
+    <div class="tile white"><img src="fwdk_pos.svg" alt="FWDK wordmark in navy"></div>
+    <div class="tile white"><img src="favicon_pos.svg" alt="Mark in navy"></div>
+    <div class="tile cobalt"><img src="favicon_neg.svg" alt="Mark in white on cobalt"></div>
+  </div>
+</section>
+
+<section id="type" class="weights">
+  <h2>Chakra Petch</h2>
+  <p style="font-weight:400">Your day on the lake <small>400, body text</small></p>
+  <p style="font-weight:500">Your day on the lake <small>500, labels</small></p>
+  <p style="font-weight:600">Your day on the lake <small>600, buttons and subheadings</small></p>
+  <p style="font-weight:700">Your day on the lake <small>700, headings</small></p>
+  <p>€ 145,00 · 0123456789 · 09:30</p>
+  <p>Één café, reünie, Şahin, Kowalski, Łukasz</p>
+</section>
+</body>
+</html>

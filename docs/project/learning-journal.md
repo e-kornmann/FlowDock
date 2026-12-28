@@ -428,3 +428,4 @@ Aperol orange is too light for small text on white (3.3:1). The first dark green
 - Cobalt is `#455CC7` on the web, not `#6666FF`. Vehicle wraps do sit close to `#6666FF`, and print uses Pantone 2726 C.
 - This drops the earlier idea of standing out by avoiding blue.
 - Aperol stays, only for the main action in the apps.
+- The apps use Chakra Petch.

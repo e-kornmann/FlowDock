@@ -109,7 +109,7 @@ Brand results live in [brand.md](../design/brand.md).
 - [x] Node and pnpm run in the pinned versions locally
 - [x] Logo
 - [x] Colour palette
-- [ ] Typography
+- [x] Typography
 
 ---
 

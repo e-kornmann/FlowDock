@@ -2,6 +2,8 @@
 
 The look of FlowDock. The customer app is the [showcase](../about/flowdock.md#showcase), and the operations app uses the same brand basics ([roadmap](../project/roadmap.md#design-track)).
 
+To see it all together, open [brand-preview.html](brand-preview.html) in a browser.
+
 ---
 
 ## Logo
@@ -51,3 +53,18 @@ Contrast follows WCAG 2.2 level AA: 4.5:1 for normal text, 3:1 for large text (a
 - **Aperol and Cobalt don't touch.** They reach only 1.8:1 against each other. Put an Aperol button on white, Mist or Navy.
 - **Text on Navy or Cobalt is white or Mist.** Links on Navy are white too: Cobalt on Navy reaches only 2.9:1, so there it is for decorative shapes.
 - **Cobalt works as text on white and on Mist** (5.2:1). Navy on Mist reaches 15.0:1.
+
+---
+
+## Typography
+
+The apps use **Chakra Petch**, an open-source font (SIL Open Font License). Its cut corners match the 45-degree cuts in the logo.
+
+| Weight | Use |
+| --- | --- |
+| 400 | Body text |
+| 500 | Labels |
+| 600 | Buttons and subheadings |
+| 700 | Headings |
+
+The font files are in [fonts/chakra-petch](fonts/chakra-petch/), upright only, for Latin and extended Latin characters (names such as Łukasz and Şahin). The license file stays next to them.
